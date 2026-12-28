@@ -484,7 +484,7 @@ describe("Application workflow API", () => {
 
 
   test("invalid application transition is rejected", async () => {
-    const { job, candidateSession, recruiterSession } =
+    const { job, candidateSession, ownerSession } =
       await setupApplicationFlow("invalidflow");
 
     const created = await applyToJob({
@@ -494,7 +494,7 @@ describe("Application workflow API", () => {
     });
 
     const response = await patchWithCsrf(
-      recruiterSession.agent,
+      ownerSession.agent,
       `/api/v1/applications/${created.body.data._id}/status`,
       {
         status: APPLICATION_STATUS.HIRED,
