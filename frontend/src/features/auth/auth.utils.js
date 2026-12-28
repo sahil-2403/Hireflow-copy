@@ -5,7 +5,7 @@ const getDashboardPathForRole = (role) => {
     return "/candidate/dashboard";
   }
 
-  if (role === ROLES.RECRUITER || role === ROLES.OWNER) {
+  if (role === ROLES.OWNER) {
     return "/company/dashboard";
   }
 
