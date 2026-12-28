@@ -121,16 +121,16 @@ describe("Authentication API", () => {
     expect(await User.countDocuments()).toBe(0);
   });
 
-  test("rejects public registration with recruiter role", async () => {
+  test("rejects public registration with unsupported role", async () => {
     const agent = createTestAgent();
     const response = await postWithCsrf(
       agent,
       "/api/v1/auth/register",
       {
-        username: "recruiter_public",
-        email: "recruiter.public@example.com",
+        username: "unsupported_role_user",
+        email: "unsupported.role@example.com",
         password: "Password123",
-        role: ROLES.RECRUITER,
+        role: "admin",
       },
       400,
     );
