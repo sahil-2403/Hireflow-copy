@@ -126,7 +126,7 @@ const router = express.Router();
  *           type: string
  *           enum:
  *             - owner
- * *           example: owner
+ *           example: owner
  *
  *     JobCore:
  *       type: object
