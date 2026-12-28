@@ -115,18 +115,17 @@ const router = express.Router();
  *           $ref: "#/components/schemas/ObjectId"
  *         username:
  *           type: string
- *           example: recruiter_one
+ *           example: company_admin
  *         email:
  *           type: string
  *           format: email
- *           example: recruiter@example.com
+ *           example: admin@example.com
  *         role:
  *           type: string
  *           enum:
  *             - candidate
  *             - owner
- *             - recruiter
- *           example: recruiter
+ * *           example: owner
  *         profilePhotoUrl:
  *           type: string
  *           format: uri
@@ -1059,7 +1058,7 @@ router.get("/me", authenticate, authorize(ROLES.CANDIDATE), listMyApplications);
 router.get(
   "/manage/jobs",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   listManagedApplicationJobs,
 );
 
@@ -1129,7 +1128,7 @@ router.get(
 router.get(
   "/manage/jobs/:jobId/applications",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   listManagedJobApplications,
 );
 
@@ -1179,7 +1178,7 @@ router.get(
 router.get(
   "/manage/jobs/:jobId/applications/:applicationId",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   getManagedJobApplicationDetails,
 );
 
@@ -1246,7 +1245,7 @@ router.get(
 router.get(
   "/manage/:applicationId/resume/view",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   viewManagedApplicationResume,
 );
 
@@ -1332,7 +1331,7 @@ router.get(
 router.patch(
   "/:applicationId/status",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   validate(updateApplicationStatusSchema),
   updateApplicationStatus,
 );
