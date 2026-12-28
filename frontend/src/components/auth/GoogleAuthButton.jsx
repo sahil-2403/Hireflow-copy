@@ -78,6 +78,8 @@ const GoogleAuthButton = ({
           return;
         }
 
+        setLoadError("");
+
         window.google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: (response) => {
