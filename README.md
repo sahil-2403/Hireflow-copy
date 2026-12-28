@@ -1,286 +1,123 @@
-<div align="center">
-  <img
-    src="./docs/assets/hireflow-readme-banner.png"
-    alt="Hireflow — connecting talent with the right opportunities"
-    width="100%"
-  />
+# HireFlow
 
-  <h3>Connecting talent with the right opportunities.</h3>
+HireFlow is a MERN job-search and hiring application. Candidates can discover jobs, manage their profiles, apply, and track applications. Company teams can publish jobs and manage applicants through a shared hiring workspace.
 
-  <p>
-    A full-stack hiring platform combining a public job board,
-    applicant tracking system, role-based hiring workflows,
-    and AI-assisted recruitment tools.
-  </p>
+This repository contains a simplified React frontend intended to be understandable, maintainable, and straightforward to explain in a junior frontend developer interview. The existing backend and its API contracts are kept separate from the frontend cleanup.
 
-  <p>
-    <a href="https://hireflow-eight-ochre.vercel.app">
-      <strong>Live Application link</strong>
-    </a>
-    ·
-    <a href="https://hireflow-api-sahil-pawar.onrender.com/api-docs">
-      <strong>API Documentation link</strong>
-    </a>
-  </p>
-</div>
+## Current application scope
 
----
+### Candidate workflow
 
-## About Hireflow
+- Register and sign in with email or Google.
+- Verify an email address and recover a forgotten password.
+- Create and update a candidate profile.
+- Upload and manage a resume.
+- Search jobs by keyword, location, employment type, workplace type, and other filters.
+- View job details and apply with an optional cover letter.
+- View profile-based job recommendations and job-match information.
+- Track submitted applications.
+- Generate and review AI resume insights.
 
-Hireflow is a production-deployed MERN hiring platform designed for
-candidates, company administrators, and recruiters.
+### Company workflow
 
-It combines job discovery, application management, company hiring
-workflows, candidate recommendations, analytics, and AI-assisted
-recruitment features in one responsive application.
+- Register and sign in as a company administrator.
+- Create and update a company profile.
+- Create, edit, publish, and close job posts.
+- Search and filter job applicants.
+- Review applicant profiles and resumes.
+- Update application statuses and review application history.
+- Use the AI job-post assistant while creating or editing a job.
 
-The project was built with a backend-first architecture and includes
-secure cookie-based authentication, role-based authorization,
-transactional emails, media uploads, API documentation, automated
-backend tests, and production deployment.
+Existing recruiter accounts retain their role-based access to company workflows. The simplified frontend does not include a recruiter-management screen.
 
-## Application Preview
+### AI features exposed in the frontend
 
-### Homepage
+Only these two AI features are part of the current frontend scope:
 
-<p align="center">
-  <img
-    src="./docs/screenshots/homepage.png"
-    alt="Hireflow homepage"
-    width="100%"
-  />
-</p>
+1. **Candidate resume insights** — analyse an uploaded resume and review structured feedback.
+2. **Company job-post assistant** — generate suggestions for a job draft and choose which suggestions to apply.
 
-### Job Discovery
+The candidate's job-match breakdown is a separate profile/job matching experience and remains available. Other AI feature interfaces were removed from the frontend. Backend routes and contracts were not changed as part of this cleanup.
 
-<p align="center">
-  <img
-    src="./docs/screenshots/jobs.png"
-    alt="Hireflow public job discovery page"
-    width="100%"
-  />
-</p>
-
-### Candidate Dashboard
-
-<p align="center">
-  <img
-    src="./docs/screenshots/candidate-dashboard.png"
-    alt="Hireflow candidate dashboard"
-    width="100%"
-  />
-</p>
-
-### Company Administration
-
-<p align="center">
-  <img
-    src="./docs/screenshots/company-dashboard.png"
-    alt="Hireflow company administrator dashboard"
-    width="100%"
-  />
-</p>
-
-### AI Resume Analysis
-
-<p align="center">
-  <img
-    src="./docs/screenshots/ai-resume-analysis.png"
-    alt="Hireflow AI resume analysis"
-    width="100%"
-  />
-</p>
-
-## Main Features
-
-### Candidate experience
-
-- Create and manage a candidate profile
-- Upload and manage a profile image and resume
-- Search and filter published jobs
-- View detailed job information
-- Apply for jobs
-- Track submitted applications
-- Set job preferences
-- Receive personalized job recommendations
-- Analyze a resume using AI
-- Compare a resume against a job description
-- Review strengths, gaps, and improvement suggestions
-
-### Company administrator experience
-
-- Create and manage a company profile
-- Upload company branding and media
-- Create, edit, publish, and manage jobs
-- Review applicants for individual jobs
-- Move applications through the hiring process
-- Invite and manage recruiters
-- View hiring analytics
-- Review candidate resumes with AI
-- Generate interview kits
-- Generate job-post suggestions
-- Receive AI-assisted shortlist recommendations
-- Compare selected candidates
-
-### Recruiter experience
-
-- Access assigned company hiring workflows
-- Review job applicants
-- Update permitted application stages
-- Use authorized recruitment tools
-- Work within role-based company permissions
-
-## AI-Assisted Hiring
-
-Hireflow integrates Google Gemini for recruitment-focused workflows.
-
-AI functionality includes:
-
-- Candidate resume analysis
-- Resume-to-job fit analysis
-- Company-side resume review
-- Job-post improvement suggestions
-- Interview-kit generation
-- Suggested candidate shortlists
-- Candidate comparison
-
-AI requests include usage limits, eligibility checks, validation,
-cached-result handling, timeout protection, and structured responses.
-
-## Authentication and Security
-
-Hireflow uses secure cookie-based JWT authentication rather than storing
-JWTs in browser local storage.
-
-Security features include:
-
-- Short-lived access tokens and longer-lived refresh tokens
-- HttpOnly authentication cookies
-- CSRF protection for state-changing requests
-- Automatic access-token refresh through Axios
-- Current-device logout by clearing authentication cookies
-- Logout from all devices using a user-level `tokenVersion`
-- Token invalidation after password reset
-- Role-based authorization
-- Password hashing with bcrypt
-- Request validation with Zod
-- Helmet security headers
-- Global and authentication-specific rate limiting
-- Restricted CORS configuration
-- Request body-size limits
-- Centralized error handling
-
-## Technology Stack
+## Technology
 
 ### Frontend
 
-| Technology      | Purpose                                  |
-| --------------- | ---------------------------------------- |
-| React           | User interface                           |
-| Vite            | Development and production build tooling |
-| React Router    | Client-side routing                      |
-| Tailwind CSS    | Responsive styling                       |
-| Axios           | API communication                        |
-| React Hook Form | Form state management                    |
-| Redux Toolkit   | Shared application state and async operations |
-| React Redux     | Accessing Redux state and dispatching actions |
-| Zod             | Client-side validation                   |
-| Lucide React    | Interface icons                          |
-| Sonner          | Toast notifications                      |
+- React and Vite
+- JavaScript (ES modules)
+- React Router
+- Redux Toolkit and React Redux
+- Axios
+- React Hook Form and Zod
+- Tailwind CSS
+- Lucide React
+- Sonner notifications
 
 ### Backend
 
-| Technology         | Purpose                       |
-| ------------------ | ----------------------------- |
-| Node.js            | JavaScript runtime            |
-| Express            | REST API framework            |
-| MongoDB            | Application database          |
-| Mongoose           | MongoDB object modelling      |
-| JSON Web Tokens    | Authentication tokens         |
-| Zod                | Request validation            |
-| Vitest             | Automated testing             |
-| Supertest          | API integration testing       |
-| Swagger            | Interactive API documentation |
-| Helmet             | HTTP security headers         |
-| Morgan             | Request logging               |
-| Express Rate Limit | Request throttling            |
+- Node.js and Express
+- MongoDB and Mongoose
+- JWT authentication with secure cookies
+- Zod request validation
+- Cloudinary for media
+- Brevo for transactional email
+- Google OAuth
+- Google Gemini for the retained AI workflows
 
-### External services
+## Frontend structure
 
-| Service       | Purpose                            |
-| ------------- | ---------------------------------- |
-| MongoDB Atlas | Production database                |
-| Cloudinary    | Profile, company, and resume media |
-| Brevo         | Transactional email delivery       |
-| Google Gemini | AI-assisted hiring features        |
-| Vercel        | Frontend hosting                   |
-| Render        | Backend API hosting                |
-
-## Application Architecture
-
-```mermaid
-flowchart TD
-    Browser[Web Browser]
-
-    Frontend[React Application<br/>Vercel]
-    Backend[Express REST API<br/>Render]
-
-    Database[(MongoDB Atlas)]
-    Media[Cloudinary]
-    Email[Brevo Email API]
-    AI[Google Gemini API]
-
-    Browser --> Frontend
-    Frontend -->|Same-origin /api requests| Backend
-
-    Backend --> Database
-    Backend --> Media
-    Backend --> Email
-    Backend --> AI
+```text
+frontend/
+├── public/
+├── src/
+│   ├── api/          # Axios API modules
+│   ├── app/          # Redux store and shared Redux hooks
+│   ├── components/   # Shared and feature-specific UI
+│   ├── config/       # Environment configuration
+│   ├── features/     # Redux slices, thunks, and feature constants
+│   ├── hooks/        # Reusable React hooks
+│   ├── layouts/      # Application layouts
+│   ├── pages/        # Route-level pages
+│   ├── routes/       # Route guards and lazy loading
+│   └── utils/        # Shared utility functions
+├── .env.example
+└── package.json
 ```
 
-In production, the frontend sends requests to `/api`. Vercel rewrites
-those requests to the Render backend. This keeps browser requests
-same-origin and supports first-party authentication cookies.
+Pages coordinate route-level data loading and page composition. Components render focused UI. Shared server state is managed by Redux Toolkit; temporary form values, filters before submission, selected files, and presentation state remain local to the relevant component.
 
-## Frontend State Management
+## Redux Toolkit state
 
-The frontend uses Redux Toolkit for shared application state. The Redux store is organized into seven feature slices:
+The store is configured in `frontend/src/app/store.js`.
 
-- **Auth:** Current user and authentication status
-- **Jobs:** Public and managed job listings, job details, and recommendation data
-- **Applications:** Candidate applications and company-side applicant workflows
-- **Candidates:** Candidate profile data
-- **Companies:** Company and recruiter profile data
-- **Analytics:** Company hiring analytics
-- **AI:** Loading, success, and error states for AI-assisted features
+| Slice | Responsibility |
+| --- | --- |
+| `auth` | Current user, session state, and authentication operations |
+| `jobs` | Public/recommended jobs, job details, and company-managed jobs |
+| `applications` | Candidate applications and company applicant workflows |
+| `candidates` | Candidate profile data |
+| `companies` | Company profile and company member profile data |
+| `analytics` | Company overview summary used by the dashboard |
+| `ai` | Candidate resume-insights and company job-post-assistant request state |
 
-Components dispatch async thunks for server operations. Those thunks call the existing Axios API modules, while reducers update the relevant feature state. Axios remains responsible for HTTP configuration, cookies, CSRF handling, interceptors, and session refresh.
-
-Temporary form values, modal visibility, selected files, and other screen-specific UI state stay local to React components. RTK Query is not used.
+Components dispatch async thunks. Thunks call the existing Axios API modules, and slices track request status, results, and errors. RTK Query is not used.
 
 For more detail, see [Frontend Redux Toolkit Architecture](./frontend/REDUX_ARCHITECTURE.md).
 
-## API Modules
+## Authentication and API communication
 
-The REST API is organized into the following modules:
+- Authentication uses secure cookies rather than storing JWTs in browser local storage.
+- Axios is configured with `withCredentials`.
+- State-changing requests use the existing CSRF-token flow.
+- Existing authentication interceptors handle the current session-refresh behavior.
+- Protected routes continue to check authentication and user roles.
+- The frontend communicates with the backend through the API modules in `frontend/src/api`.
 
-- Authentication
-- Companies
-- Jobs
-- Candidates
-- Applications
-- Analytics
-- Recommendations
-- AI features
+The backend API documentation is available locally at:
 
-Interactive documentation is available at:
-
-- Production:
-  `https://hireflow-api-sahil-pawar.onrender.com/api-docs`
-- Local:
-  `http://localhost:5000/api-docs`
+```text
+http://localhost:5000/api-docs
+```
 
 Health endpoint:
 
@@ -288,141 +125,42 @@ Health endpoint:
 GET /api/v1/health
 ```
 
-## Project Structure
-
-```text
-Hireflow/
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   ├── modules/
-│   │   │   ├── ai/
-│   │   │   ├── analytics/
-│   │   │   ├── application/
-│   │   │   ├── auth/
-│   │   │   ├── candidate/
-│   │   │   ├── company/
-│   │   │   ├── job/
-│   │   │   └── recommendation/
-│   │   ├── shared/
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── tests/
-│   ├── .env.example
-│   └── package.json
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── app/             # Redux store and shared Redux hooks
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── config/
-│   │   ├── features/        # Feature slices, thunks, and constants
-│   │   ├── hooks/
-│   │   ├── layouts/
-│   │   ├── pages/
-│   │   ├── routes/
-│   │   └── utils/
-│   ├── .env.example
-│   ├── index.html
-│   └── package.json
-│
-├── docs/
-└── README.md
-```
-
-## Local Development
+## Run locally
 
 ### Prerequisites
 
-Install the following before starting:
-
-- Node.js
-- npm
-- MongoDB, or a MongoDB Atlas connection
+- Node.js and npm
+- MongoDB locally or a MongoDB Atlas database
 - Git
-
-Accounts are also required for features that use:
-
-- Brevo
-- Cloudinary
-- Google Gemini
+- Service credentials for the integrations you want to use: Google OAuth, Brevo, Cloudinary, and Gemini
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/sahil-2403/Hireflow.git
-cd Hireflow
+git clone https://github.com/sahil-2403/Hireflow-copy.git
+cd Hireflow-copy
 ```
 
-### 2. Install backend dependencies
+### 2. Configure and start the backend
 
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Configure the backend environment
+Copy `backend/.env.example` to `backend/.env` and fill in the required values. The backend validates its environment at startup, so review the complete example file rather than copying only a subset of the settings.
 
-Copy the example environment file:
+At minimum, configure the database connection, API/client URLs, authentication secrets, email provider, Cloudinary credentials, and Google OAuth client ID. Configure Gemini credentials if you want to use the retained AI features.
 
-```bash
-cp .env.example .env
-```
-
-On Windows, create a `.env` file inside `backend` and copy the contents
-of `.env.example` into it.
-
-Configure the required values:
-
-```env
-NODE_ENV=development
-PORT=5000
-
-MONGO_URI=
-
-API_BASE_URL=http://localhost:5000
-CLIENT_URL=http://localhost:5173
-
-ACCESS_TOKEN_SECRET=
-REFRESH_TOKEN_SECRET=
-
-BREVO_API_KEY=
-EMAIL_FROM_ADDRESS=
-EMAIL_BRAND_LOGO_URL=
-
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
-
-AI_ENABLED=true
-AI_PROVIDER=gemini
-GEMINI_API_KEY=
-```
-
-The complete configuration is documented in:
-
-```text
-backend/.env.example
-```
-
-Never commit the completed `.env` file.
-
-### 4. Start the backend
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The backend runs at:
+The backend runs at `http://localhost:5000`.
 
-```text
-http://localhost:5000
-```
-
-### 5. Install frontend dependencies
+### 3. Configure and start the frontend
 
 Open a second terminal:
 
@@ -431,67 +169,24 @@ cd frontend
 npm install
 ```
 
-### 6. Configure the frontend environment
-
-Create:
-
-```text
-frontend/.env
-```
-
-Add:
+Copy `frontend/.env.example` to `frontend/.env` and configure:
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000/api/v1
+VITE_GOOGLE_CLIENT_ID=
 ```
 
-### 7. Start the frontend
+Use the same Google OAuth client ID in the frontend and backend configuration if Google sign-in is enabled. Do not commit real credentials or secret values.
+
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-The frontend runs at:
+The frontend runs at `http://localhost:5173`.
 
-```text
-http://localhost:5173
-```
-
-## Available Commands
-
-### Backend
-
-Run the development server:
-
-```bash
-npm run dev
-```
-
-Run the production server:
-
-```bash
-npm start
-```
-
-Run all tests once:
-
-```bash
-npm run test:run
-```
-
-Run tests in watch mode:
-
-```bash
-npm run test:watch
-```
-
-Generate test coverage:
-
-```bash
-npm run test:coverage
-```
-
-### Frontend
+## Frontend commands
 
 Run the development server:
 
@@ -517,101 +212,16 @@ Preview the production build:
 npm run preview
 ```
 
-## Testing
+These commands are run from the `frontend` directory. The frontend package does not currently define an automated test script.
 
-The backend test suite uses:
+## Project notes
 
-- Vitest
-- Supertest
-- MongoDB Memory Server
+- The frontend simplification does not change backend API contracts, authentication behavior, database behavior, or authorization rules.
+- The backend may still contain endpoints for AI features that are no longer exposed by this frontend.
+- The first request to a hosted backend may take longer if the service has been idle. If a request times out or the service is starting, wait briefly and retry.
+- AI features depend on the Gemini service, valid credentials, and the usage limits configured on the backend.
+- Use non-sensitive sample data when exploring a portfolio deployment.
 
-Tests cover core API behavior, authentication and token lifecycle,
-applications, recommendations, transactional email templates, and other
-backend workflows.
+## Repository
 
-Run the complete backend suite:
-
-```bash
-cd backend
-npm run test:run
-```
-
-Validate the frontend:
-
-```bash
-cd frontend
-npm run lint
-npm run build
-```
-
-## Production Deployment
-
-| Application layer | Platform      |
-| ----------------- | ------------- |
-| Frontend          | Vercel        |
-| Backend           | Render        |
-| Database          | MongoDB Atlas |
-| Email             | Brevo         |
-| Media storage     | Cloudinary    |
-| AI provider       | Google Gemini |
-
-Production URLs:
-
-- Application:
-  `https://hireflow-eight-ochre.vercel.app`
-- API health:
-  `https://hireflow-eight-ochre.vercel.app/api/v1/health`
-- API documentation:
-  `https://hireflow-api-sahil-pawar.onrender.com/api-docs`
-
-## Engineering Highlights
-
-- Modular feature-based backend architecture
-- RESTful API design
-- Role-based candidate and company workflows
-- JWT authentication with HttpOnly cookies and account-wide token invalidation
-- Same-origin production API proxy
-- Responsive interface across desktop, tablet, and mobile
-- Route-based lazy loading and code splitting
-- Shared loading, empty, error, and feedback states
-- Transactional HTML email templates
-- Structured AI integration with limits and caching
-- Swagger API documentation
-- Automated backend integration and unit tests
-- Production deployment across multiple managed services
-
-## Known Limitations
-
-- The Render backend can enter an idle state. The first request after a
-  period of inactivity may take longer while the service starts, and a
-  temporary `502` response may require one retry.
-- AI-assisted features depend on Gemini availability, configured usage
-  limits, and valid third-party credentials.
-- Public users should use fictional data and non-sensitive test résumés
-  because this is a portfolio deployment rather than a production hiring
-  service.
-- Frontend automated tests and end-to-end browser tests are outside
-  the current project scope. The existing backend test suite is documented
-  in the backend package scripts.
-- Production error tracking and uptime monitoring are not implemented.
-
-## Future Improvements
-
-- Production error tracking
-- Automated uptime monitoring
-- Expanded recruiter permissions
-- Real-time notifications
-- Advanced hiring analytics
-- Custom company career pages
-
-## Author
-
-**Sahil Pawar**
-
-- GitHub: [sahil-2403](https://github.com/sahil-2403)
-
----
-
-<div align="center">
-  Built as a full-stack MERN portfolio project.
-</div>
+- GitHub: [sahil-2403/Hireflow-copy](https://github.com/sahil-2403/Hireflow-copy)
