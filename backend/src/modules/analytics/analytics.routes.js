@@ -28,7 +28,7 @@ const router = express.Router();
 router.get(
   "/company/overview",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   getCompanyOverview,
 );
 
