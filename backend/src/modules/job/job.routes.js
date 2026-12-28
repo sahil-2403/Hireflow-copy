@@ -117,17 +117,16 @@ const router = express.Router();
  *           $ref: "#/components/schemas/ObjectId"
  *         username:
  *           type: string
- *           example: recruiter_one
+ *           example: company_admin
  *         email:
  *           type: string
  *           format: email
- *           example: recruiter@example.com
+ *           example: admin@example.com
  *         role:
  *           type: string
  *           enum:
  *             - owner
- *             - recruiter
- *           example: recruiter
+ * *           example: owner
  *
  *     JobCore:
  *       type: object
@@ -596,7 +595,7 @@ router.get("/", listPublicJobs);
  *     summary: List jobs managed by the current company
  *     description: |
  *       Returns jobs belonging to the authenticated company
- *       administrator's or active recruiter's company.
+ *       administrator's company.
  *
  *       Unlike the public listing, this endpoint can return both open
  *       and closed jobs and includes the account that created each job.
@@ -676,7 +675,7 @@ router.get("/", listPublicJobs);
 router.get(
   "/manage",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   listManagedJobs,
 );
 
@@ -692,7 +691,7 @@ router.get(
  *       Returns an open or closed job belonging to the authenticated
  *       company member's company.
  *
- *       The response includes the owner or recruiter account that
+ *       The response includes the company administrator account that
  *       originally created the job.
  *     security:
  *       - cookieAuth: []
@@ -724,7 +723,7 @@ router.get(
 router.get(
   "/manage/:jobId",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   getManagedJobById,
 );
 
@@ -738,7 +737,7 @@ router.get(
  *     summary: Create a company job
  *     description: |
  *       Creates a new open job for the authenticated company
- *       administrator's or active recruiter's company.
+ *       administrator's company.
  *
  *       Duplicate values in responsibilities, requirements, and skills
  *       are removed during validation.
@@ -808,7 +807,7 @@ router.get(
 router.post(
   "/",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   validate(createJobSchema),
   createJob,
 );
@@ -867,7 +866,7 @@ router.post(
 router.patch(
   "/:jobId",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   validate(updateJobSchema),
   updateJob,
 );
@@ -953,7 +952,7 @@ router.patch(
 router.patch(
   "/:jobId/status",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   validate(updateJobStatusSchema),
   updateJobStatus,
 );
