@@ -57,6 +57,3 @@ export const updateCompanySchema = createCompanySchema
   jobTitle: z.string().trim().min(2).max(100),
 });
 
-export const updateRecruiterStatusSchema = z.object({
-  isActive: z.boolean(),
-});
