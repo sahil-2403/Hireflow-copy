@@ -262,7 +262,7 @@ router.use("/members", companyMemberRouter);
  *     summary: Get the current company profile
  *     description: |
  *       Returns the company associated with the authenticated company
- *       administrator or active recruiter.
+ *       administrator.
  *
  *       The response also includes the current user's AI Job Post
  *       Assistant eligibility and daily usage information.
@@ -292,7 +292,7 @@ router.use("/members", companyMemberRouter);
 router.get(
   "/",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   getMyCompany,
 );
 
