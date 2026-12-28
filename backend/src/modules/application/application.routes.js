@@ -621,95 +621,11 @@ const router = express.Router();
  *         matchCounts:
  *           $ref: "#/components/schemas/ApplicationMatchCounts"
  *
- *     AiSuggestedShortlistAvailability:
- *       type: object
- *       required:
- *         - eligibleApplicationCount
- *         - requestedLimit
- *         - canGenerate
- *         - blockReason
- *         - shortlist
- *         - usage
- *       properties:
- *         eligibleApplicationCount:
- *           type: integer
- *           minimum: 0
- *           example: 8
- *         requestedLimit:
- *           type: integer
- *           minimum: 0
- *           example: 5
- *         canGenerate:
- *           type: boolean
- *           example: true
- *         blockReason:
- *           type: string
- *           enum:
- *             - no_eligible_applications
- *             - feature_unavailable
- *             - daily_limit
- *           nullable: true
- *         shortlist:
- *           type: object
- *           nullable: true
- *           additionalProperties: true
- *           description: Valid cached AI shortlist when one is available
- *         usage:
- *           $ref: "#/components/schemas/AiUsageState"
- *
- *     AiCandidateComparisonAvailability:
- *       type: object
- *       required:
- *         - minimumCandidates
- *         - maximumCandidates
- *         - eligibleApplicationCount
- *         - eligibleApplicationIds
- *         - canGenerate
- *         - blockReason
- *         - comparison
- *         - usage
- *       properties:
- *         minimumCandidates:
- *           type: integer
- *           minimum: 2
- *           example: 2
- *         maximumCandidates:
- *           type: integer
- *           minimum: 0
- *           example: 5
- *         eligibleApplicationCount:
- *           type: integer
- *           minimum: 0
- *           example: 8
- *         eligibleApplicationIds:
- *           type: array
- *           items:
- *             $ref: "#/components/schemas/ObjectId"
- *         canGenerate:
- *           type: boolean
- *           example: true
- *         blockReason:
- *           type: string
- *           enum:
- *             - feature_unavailable
- *             - insufficient_candidates
- *             - daily_limit
- *           nullable: true
- *         comparison:
- *           type: object
- *           nullable: true
- *           additionalProperties: true
- *           description: Valid cached candidate comparison when one is available
- *         usage:
- *           $ref: "#/components/schemas/AiUsageState"
- *
  *     ManagedJobApplications:
  *       type: object
  *       required:
  *         - job
  *         - summary
- *         - aiSuggestedShortlist
- *         - aiCandidateComparison
  *         - applications
  *         - pagination
  *       properties:
@@ -717,10 +633,6 @@ const router = express.Router();
  *           $ref: "#/components/schemas/ManagedApplicationJob"
  *         summary:
  *           $ref: "#/components/schemas/ManagedJobApplicationSummary"
- *         aiSuggestedShortlist:
- *           $ref: "#/components/schemas/AiSuggestedShortlistAvailability"
- *         aiCandidateComparison:
- *           $ref: "#/components/schemas/AiCandidateComparisonAvailability"
  *         applications:
  *           type: array
  *           items:
@@ -817,44 +729,6 @@ const router = express.Router();
  *           type: string
  *           format: date-time
  *
- *     ApplicationAiFeatureAvailability:
- *       type: object
- *       required:
- *         - hasResume
- *         - hasJobData
- *         - hasCandidateData
- *         - canGenerate
- *         - blockReason
- *         - usage
- *       properties:
- *         hasResume:
- *           type: boolean
- *         hasJobData:
- *           type: boolean
- *         hasCandidateData:
- *           type: boolean
- *         canGenerate:
- *           type: boolean
- *         blockReason:
- *           type: string
- *           enum:
- *             - missing_resume
- *             - incomplete_application_data
- *             - daily_limit
- *           nullable: true
- *         review:
- *           type: object
- *           nullable: true
- *           additionalProperties: true
- *           description: Cached AI resume review when available
- *         interviewKit:
- *           type: object
- *           nullable: true
- *           additionalProperties: true
- *           description: Cached AI interview kit when available
- *         usage:
- *           $ref: "#/components/schemas/AiUsageState"
- *
  *     ManagedApplicationDetails:
  *       type: object
  *       required:
@@ -864,8 +738,6 @@ const router = express.Router();
  *         - job
  *         - match
  *         - allowedNextStatuses
- *         - aiResumeReview
- *         - aiInterviewKit
  *       properties:
  *         application:
  *           type: object
@@ -914,10 +786,6 @@ const router = express.Router();
  *           example:
  *             - screening
  *             - rejected
- *         aiResumeReview:
- *           $ref: "#/components/schemas/ApplicationAiFeatureAvailability"
- *         aiInterviewKit:
- *           $ref: "#/components/schemas/ApplicationAiFeatureAvailability"
  *
  *     ApplyToJobInput:
  *       type: object
