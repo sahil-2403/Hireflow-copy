@@ -8,8 +8,8 @@ import {
   UserRound,
 } from "lucide-react";
 
-import { ROLES } from "../../features/auth/auth.constants";
-import { getDashboardPathForRole } from "../../features/auth/auth.utils";
+import { ROLES } from "../features/auth/auth.constants";
+import { getDashboardPathForRole } from "../features/auth/auth.utils";
 
 export const getDisplayName = (user) => {
   return (
