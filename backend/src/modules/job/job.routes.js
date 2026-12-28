@@ -689,7 +689,7 @@ router.get(
  *     summary: Get a managed job by ID
  *     description: |
  *       Returns an open or closed job belonging to the authenticated
- *       company member's company.
+ *       company administrator's company.
  *
  *       The response includes the company administrator account that
  *       originally created the job.
@@ -822,7 +822,7 @@ router.post(
  *     summary: Update a company job
  *     description: |
  *       Updates one or more supported fields on a job belonging to the
- *       authenticated company member's company.
+ *       authenticated company administrator's company.
  *
  *       The job status cannot be changed through this endpoint. Use
  *       `/api/v1/jobs/{jobId}/status` to open or close a job.
@@ -881,7 +881,7 @@ router.patch(
  *     summary: Open or close a company job
  *     description: |
  *       Changes the status of a job belonging to the authenticated
- *       company member's company.
+ *       company administrator's company.
  *
  *       Closing a job records the current time in `closedAt`. Reopening
  *       the job clears `closedAt`.
