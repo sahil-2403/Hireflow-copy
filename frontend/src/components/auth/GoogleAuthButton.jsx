@@ -58,7 +58,7 @@ const GoogleAuthButton = ({
 }) => {
   const buttonRef = useRef(null);
   const onCredentialRef = useRef(onCredential);
-  const [loadError, setLoadError] = useState("");
+  const [loadError, setLoadError] = useState(() => GOOGLE_CLIENT_ID ? "" : "Google sign-in is not configured.");
 
   useEffect(() => {
     onCredentialRef.current = onCredential;
@@ -69,11 +69,8 @@ const GoogleAuthButton = ({
     const buttonElement = buttonRef.current;
 
     if (!GOOGLE_CLIENT_ID) {
-      setLoadError("Google sign-in is not configured.");
       return undefined;
     }
-
-    setLoadError("");
 
     loadGoogleIdentityServices()
       .then(() => {
