@@ -18,12 +18,12 @@ import notify from "../../utils/notify";
 
 import SectionError from "../ui/SectionError";
 
+import { ResumeInsightsResult } from "./ResumeInsightsResult";
 import {
   InsightsLoading,
-  ResumeInsightsResult,
   ResumeInsightsToggle,
   UsageStatus,
-} from "./ResumeInsightsPresentation";
+} from "./ResumeInsightsStatus";
 
 const CandidateResumeInsightsCard = ({ hasResume, resumeUrl }) => {
   const dispatch = useAppDispatch();
