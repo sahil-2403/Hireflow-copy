@@ -9,9 +9,9 @@ import { formatDateTime } from "../../utils/formatDate";
 
 import {
   DetailItem,
-  getChangedByLabel,
   InformationCardHeader,
 } from "./CompanyApplicationDetailsShared";
+import { getChangedByLabel } from "../../utils/companyApplicationDetails.utils";
 
 const ApplicationStageCard = ({
   application,
