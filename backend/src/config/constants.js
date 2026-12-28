@@ -1,6 +1,5 @@
 export const ROLES = Object.freeze({
   OWNER: "owner",
-  RECRUITER: "recruiter",
   CANDIDATE: "candidate",
 });
 
