@@ -100,13 +100,6 @@ const AuthSidePanel = ({ variant = "login" }) => {
             </div>
           ))}
         </div>
-
-        <div className="mt-8 flex items-center gap-3 border-t border-slate-200/70 pt-5 text-sm font-semibold text-slate-700">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">
-            H
-          </span>
-          HireFlow
-        </div>
       </div>
     </div>
   );
