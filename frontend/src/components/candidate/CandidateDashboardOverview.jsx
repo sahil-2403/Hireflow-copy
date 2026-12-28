@@ -562,7 +562,7 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
 
   return (
     <AiCard>
-      <div className="grid min-w-0 gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
+      <div className="grid min-w-0 items-center gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:gap-6">
         <div className="min-w-0">
           <AiBadge>Candidate AI workspace</AiBadge>
 
@@ -575,16 +575,6 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
             which suggestions are useful for your job search.
           </p>
 
-          <div className="mt-5">
-            <Button
-              as={Link}
-              to={primaryAction.to}
-              variant="ai"
-              className="w-full min-[420px]:w-auto"
-            >
-              {primaryAction.label}
-            </Button>
-          </div>
         </div>
 
         <div className="grid gap-3">
@@ -612,6 +602,17 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
               </article>
             );
           })}
+        </div>
+
+        <div className="flex justify-start lg:justify-end">
+          <Button
+            as={Link}
+            to={primaryAction.to}
+            variant="ai"
+            className="w-full sm:w-auto"
+          >
+            {primaryAction.label}
+          </Button>
         </div>
       </div>
 
