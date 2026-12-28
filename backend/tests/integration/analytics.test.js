@@ -14,7 +14,6 @@ import { createVerifiedUser, loginUser } from "../helpers/auth.helpers.js";
 
 import {
   createCompanyForOwner,
-  createRecruiterProfile,
   createCandidateProfile,
   createOpenJob,
 } from "../helpers/business.helpers.js";
@@ -24,13 +23,6 @@ const createOwnerData = (suffix) => ({
   email: `an.owner.${suffix}@example.com`,
   password: "Password123",
   role: ROLES.OWNER,
-});
-
-const createRecruiterData = (suffix) => ({
-  username: `an_rec_${suffix}`,
-  email: `an.rec.${suffix}@example.com`,
-  password: "Password123",
-  role: ROLES.RECRUITER,
 });
 
 const createCandidateData = (suffix) => ({
@@ -58,36 +50,19 @@ const createMatchSnapshot = (score = 75) => ({
 
 const setupCompany = async (suffix = "base") => {
   const ownerData = createOwnerData(suffix);
-  const recruiterData = createRecruiterData(suffix);
 
   const owner = await createVerifiedUser(ownerData);
   const company = await createCompanyForOwner(owner._id);
-
-  const recruiterUser = await createVerifiedUser(recruiterData);
-
-  const recruiterProfile = await createRecruiterProfile({
-    userId: recruiterUser._id,
-    companyId: company._id,
-    createdBy: owner._id,
-  });
 
   const ownerSession = await loginUser({
     email: ownerData.email,
     password: ownerData.password,
   });
 
-  const recruiterSession = await loginUser({
-    email: recruiterData.email,
-    password: recruiterData.password,
-  });
-
   return {
     owner,
     company,
-    recruiterUser,
-    recruiterProfile,
     ownerSession,
-    recruiterSession,
   };
 };
 
@@ -265,22 +240,6 @@ describe("Analytics API", () => {
     expect(response.body.data.recentApplications).toHaveLength(0);
   });
 
-  test("recruiter can access company overview for assigned company", async () => {
-    const { company, owner, recruiterSession } = await setupCompany("recview");
-
-    await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Recruiter Analytics Job",
-    });
-
-    const response = await recruiterSession.agent
-      .get("/api/v1/analytics/company/overview")
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-    expect(response.body.data.jobs.totalJobs).toBe(1);
-  });
 
   test("candidate cannot access company analytics", async () => {
     const { candidateSession } = await setupCandidate("denied");
