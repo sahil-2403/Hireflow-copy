@@ -113,32 +113,6 @@ const getDashboardNavLinksByRole = (role) => {
     ];
   }
 
-  if (role === ROLES.RECRUITER) {
-    return [
-      {
-        label: "Dashboard",
-        path: "/company/dashboard",
-        icon: LayoutDashboard,
-        end: true,
-      },
-      {
-        label: "Profile",
-        path: "/company/my-profile",
-        icon: UserRound,
-      },
-      {
-        label: "Jobs",
-        path: "/company/jobs",
-        icon: BriefcaseBusiness,
-      },
-      {
-        label: "Applications",
-        path: "/company/applications",
-        icon: FileText,
-      },
-    ];
-  }
-
   return [];
 };
 
