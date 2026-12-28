@@ -85,7 +85,7 @@ const swaggerDefinition = {
       },
       Role: {
         type: "string",
-        enum: ["candidate", "owner", "recruiter"],
+        enum: ["candidate", "owner"],
       },
       AuthUser: {
         type: "object",
@@ -185,12 +185,6 @@ const swaggerDefinition = {
       ApplicationIdPath: {
         in: "path",
         name: "applicationId",
-        required: true,
-        schema: { $ref: "#/components/schemas/ObjectId" },
-      },
-      RecruiterIdPath: {
-        in: "path",
-        name: "recruiterId",
         required: true,
         schema: { $ref: "#/components/schemas/ObjectId" },
       },
