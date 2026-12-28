@@ -8,12 +8,7 @@ import {
 
 const aiOperations = [
   fetchCandidateResumeInsights,
-  generateInterviewKit,
-  generateApplicationReview,
   generateCandidateInsights,
-  generateJobCandidateComparison,
-  generateJobResumeFit,
-  generateJobShortlist,
 ];
 
 const initialState = {
