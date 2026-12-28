@@ -14,6 +14,10 @@ import {
 import useAuth from "../../hooks/useAuth";
 import useLogout from "../../hooks/useLogout";
 
+import ProfileAvatar from "../common/ProfileAvatar";
+import getRoleDisplayName from "../../utils/getRoleDisplayName";
+import { getDashboardPathForRole } from "../../features/auth/auth.utils";
+
 import LogoutDialog from "../auth/LogoutDialog";
 import MobileNavigationDrawer from "./MobileNavigationDrawer";
 
