@@ -119,8 +119,6 @@ const AccountInfoCard = ({ user, profile }) => {
     [user?.firstName, user?.lastName].filter(Boolean).join(" ") ||
     user?.firstName ||
     "Unavailable";
-  const isRecruiter = profile?.member?.memberRole === "recruiter";
-
   const items = [
     {
       key: "workspace",
@@ -130,7 +128,7 @@ const AccountInfoCard = ({ user, profile }) => {
     },
     {
       key: "account-name",
-      label: isRecruiter ? "Recruiter name" : "Company admin",
+      label: "Company admin",
       value: accountName,
       icon: UserRound,
     },
