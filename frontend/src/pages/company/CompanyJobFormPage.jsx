@@ -252,7 +252,7 @@ const CompanyJobFormPage = () => {
     return () => {
       shouldIgnore = true;
     };
-  }, [isEditMode, jobId, reset, loadAttempt]);
+  }, [dispatch, isEditMode, jobId, reset, loadAttempt]);
 
   const handleRetryLoad = () => {
     setApiError("");
