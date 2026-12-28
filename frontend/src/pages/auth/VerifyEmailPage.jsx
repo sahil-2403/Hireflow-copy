@@ -93,7 +93,7 @@ const VerifyEmailPage = () => {
 
         setMessage(normalizedError.message);
       });
-  }, [token, navigate]);
+  }, [dispatch, token, navigate]);
 
   return (
     <AuthPageShell
