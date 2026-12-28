@@ -13,7 +13,7 @@ const getApiError = (error) => {
       statusCode: null,
       message: isUploadRequest
         ? "Upload is taking longer than expected. Please wait a moment before trying again. If the upload finishes in the background, refresh the page to see the latest file."
-        : "The request is taking longer than expected. Please try again.",
+        : "The server is taking longer than expected to respond. It may be starting up; please wait a moment and try again.",
       errors: [],
     };
   }
@@ -32,7 +32,7 @@ const getApiError = (error) => {
   if (error.request) {
     return {
       statusCode: null,
-      message: "Unable to connect to the server. Please check your connection.",
+      message: "Unable to reach the server. Check your connection, then try again. If the service is starting up, it may take a moment to respond.",
       errors: [],
     };
   }
