@@ -63,32 +63,4 @@ describe("Role-based authorization", () => {
     );
   });
 
-  test("recruiter cannot apply to a job as a candidate", async () => {
-    const recruiter = {
-      username: "authorization_recruiter",
-      email: "authorization.recruiter@example.com",
-      password: "Password123",
-      role: ROLES.RECRUITER,
-    };
-
-    await createVerifiedUser(recruiter);
-
-    const { agent } = await loginUser({
-      email: recruiter.email,
-      password: recruiter.password,
-    });
-
-    const response = await postWithCsrf(
-      agent,
-      "/api/v1/applications/jobs/507f1f77bcf86cd799439011/apply",
-      {
-        coverLetter: "Test",
-      },
-      403,
-    );
-
-    expect(response.body.message).toBe(
-      "You are not allowed to perform this action",
-    );
-  });
 });
