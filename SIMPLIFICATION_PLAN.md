@@ -233,6 +233,19 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
+### Phase 3 — Authentication presentation and homepage (complete)
+
+Completed in `main`:
+- Added one small reusable `AuthSidePanel` for login, candidate registration, company registration, password recovery, and email verification.
+- Updated all six authentication pages to use the shared panel and removed the two previous large visual-panel components.
+- Kept `AuthPageShell` and the existing page-specific form components. No authentication requests, validation, redirects, Google sign-in behavior, or form state logic were changed.
+- The homepage simplification is recorded in Phase 1: job search, popular filters, latest jobs, and candidate/company entry points remain.
+
+Verification so far:
+- Confirmed all six authentication pages now import/use `AuthSidePanel`.
+- Confirmed the old `AuthVisualPanel` and `AuthSupportVisualPanel` files are deleted and no old-panel references remain in those pages.
+- No build or lint command has been run. No tests have been added or run, in accordance with the project instructions.
+
 ### Phase 2 — AI feature simplification (complete)
 
 Completed in `main`:
