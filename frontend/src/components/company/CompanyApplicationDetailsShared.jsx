@@ -1,36 +1,3 @@
-const getCandidateName = (candidate, candidateUser) => {
-  const name = [candidate?.firstName, candidate?.lastName]
-    .filter(Boolean)
-    .join(" ");
-
-  return (
-    name ||
-    candidateUser?.displayName ||
-    [candidateUser?.firstName, candidateUser?.lastName]
-      .filter(Boolean)
-      .join(" ") ||
-    candidateUser?.firstName ||
-    "Candidate"
-  );
-};
-
-const getChangedByLabel = (changedBy) => {
-  if (!changedBy) {
-    return "System";
-  }
-
-  if (typeof changedBy === "string") {
-    return "User";
-  }
-
-  return (
-    changedBy.displayName ||
-    [changedBy.firstName, changedBy.lastName].filter(Boolean).join(" ") ||
-    changedBy.firstName ||
-    "User"
-  );
-};
-
 const DetailItem = ({ label, value }) => {
   return (
     <div className="min-w-0">
@@ -100,4 +67,4 @@ const ExternalProfileLink = ({ href, icon: Icon, children }) => {
   );
 };
 
-export { DetailItem, ExternalProfileLink, getCandidateName, getChangedByLabel, InformationCardHeader };
+export { DetailItem, ExternalProfileLink, InformationCardHeader };
