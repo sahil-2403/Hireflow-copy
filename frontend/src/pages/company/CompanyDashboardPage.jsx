@@ -6,6 +6,7 @@ import {
   Inbox,
   MapPin,
   UserCheck,
+  Users,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -225,13 +226,10 @@ const CompanyDashboardPage = () => {
                 canManageCompany={canManageCompany}
               />
 
-              <div className="grid gap-4">
-                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-                  {primaryMetrics.map((metric) => (
-                    <CompanyMetricCard key={metric.label} {...metric} />
-                  ))}
-                </div>
-
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+                {primaryMetrics.map((metric) => (
+                  <CompanyMetricCard key={metric.label} {...metric} />
+                ))}
               </div>
             </>
           )}
