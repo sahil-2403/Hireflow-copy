@@ -891,10 +891,7 @@ const getManagedJobApplicationDetails = async (
     JOB_APPLICATION_DETAIL_POPULATE_OPTIONS,
   );
 
-  return {
-    ...buildManagedApplicationDetailResponse(populatedApplication),
-
-  };
+  return buildManagedApplicationDetailResponse(populatedApplication);
 };
 
 const updateApplicationStatus = async (
