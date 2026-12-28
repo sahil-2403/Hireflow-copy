@@ -233,6 +233,23 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
+### Phase 4 — Component and page structure review (complete)
+
+Reviewed the prioritized files and related code after the feature removals:
+- `HomePage.jsx` is now a focused 398-line page with small local components for the latest-job cards/section and candidate/company entry points.
+- `CompanyJobApplicationsPage.jsx` is now 621 lines after removing shortlist/comparison behavior. Its remaining local components separate the job header, pipeline summary, and pagination from route-level fetching and filters.
+- `CompanyApplicationDetailsPage.jsx` retains focused local cards for candidate, job, stage, match, and submission information. Splitting each one-use card into another file would add indirection without a clear reuse or clarity benefit.
+- `JobsPage.jsx` retains URL-driven filters, pagination, and request-state handling; those responsibilities belong together at the route level.
+- `PublicNavbar.jsx` contains responsive navigation plus mobile-drawer focus and scroll handling. A broad split would risk accessibility behavior without a clear responsibility boundary.
+- The two retained AI cards contain feature-specific form/result states and helper UI; they remain separate components rather than being moved into generic abstractions.
+- `CandidateDashboardOverview.jsx` and `CompanyProfilePage.jsx` already separate their main UI sections into local components.
+
+No additional structural extraction was made where it would only move one-use code or introduce more prop plumbing. The substantial page-size reductions from Phases 1 and 2 are retained. This follows the plan's preference for cohesion over line-count targets.
+
+Verification so far:
+- Reviewed component/function boundaries and the changed page composition for the prioritized files.
+- No build or lint command has been run. No tests have been added or run, in accordance with the project instructions.
+
 ### Phase 3 — Authentication presentation and homepage (complete)
 
 Completed in `main`:
