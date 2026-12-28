@@ -233,6 +233,21 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
+### Phase 5 — Quality improvements (partially complete)
+
+Completed in `main`:
+- Added a small `AppErrorBoundary` around the application. It provides a reload fallback for rendering/lifecycle errors and logs the error for local debugging.
+- Improved shared API error messages for request timeouts and connection failures so users are told the service may be starting up and can retry after a short wait.
+- Confirmed the job-related pages already use the shared `utils/getApiError.js` helper; no competing error-normalization helper was introduced.
+
+Intentionally not changed:
+- Existing `window.confirm` calls remain where used for application-status and company-logo actions. The only existing dialog is the logout-specific `LogoutDialog`; reusing it for unrelated confirmations would couple unrelated behavior, and no suitable generic dialog pattern exists.
+- No ESLint suppressions or broad formatting changes were added.
+
+Verification limitations:
+- The container could not reach GitHub to clone the repository, so frontend dependencies could not be installed and build/lint commands could not be run.
+- No tests have been added or run, in accordance with the project instructions. Do not treat the error boundary or messaging changes as runtime-verified.
+
 ### Phase 4 — Component and page structure review (complete)
 
 Reviewed the prioritized files and related code after the feature removals:
