@@ -21,7 +21,7 @@ import {
   ApplicationStageCard,
   ApplicationSubmissionCard,
 } from "../../components/company/CompanyApplicationStageCards";
-import { getCandidateName } from "../../components/company/CompanyApplicationDetailsShared";
+import { getCandidateName } from "../../utils/companyApplicationDetails.utils";
 import {
   ApplicationMatchCard,
   MatchInsightsCard,
