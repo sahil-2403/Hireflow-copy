@@ -9,7 +9,8 @@ import { NavLink } from "react-router-dom";
 
 import getRoleDisplayName from "../../utils/getRoleDisplayName";
 import ProfileAvatar from "../common/ProfileAvatar";
-import { NavbarBrand, getDisplayName } from "./PublicNavbarParts";
+import { NavbarBrand } from "./PublicNavbarParts";
+import { getDisplayName } from "../../utils/publicNavbar.utils";
 
 const getMobileNavLinkClass = ({ isActive }) => {
   return [
