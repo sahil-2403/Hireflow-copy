@@ -351,7 +351,7 @@ const JobDetailsPage = () => {
   const canApply = isAuthenticated && user?.role === ROLES.CANDIDATE;
 
   const isCompanyUser =
-    user?.role === ROLES.OWNER || user?.role === ROLES.RECRUITER;
+    user?.role === ROLES.OWNER;
 
   const matchState =
     storedMatchState.jobId === jobId
