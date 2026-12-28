@@ -137,7 +137,7 @@ const AuthPageShell = ({
             "min-h-55 flex-col justify-center",
             "px-4 pb-4 pt-6",
 
-            "sm:min-60",
+            "sm:min-h-60",
             "sm:px-6 sm:pt-8",
 
             "lg:min-h-[calc(100dvh-4rem)]",
