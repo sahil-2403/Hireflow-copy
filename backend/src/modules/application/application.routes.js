@@ -1072,7 +1072,7 @@ router.get(
  *     summary: List applications for one company job
  *     description: |
  *       Returns applications for a job belonging to the authenticated
- *       company member's company.
+ *       company administrator's company.
  *
  *       Candidate search checks the candidate's name, headline,
  *       location, username, email, and skills.
@@ -1259,7 +1259,7 @@ router.get(
  *     summary: Move an application through the hiring workflow
  *     description: |
  *       Updates the application status and records the authenticated
- *       company member in the status history.
+ *       company administrator in the status history.
  *
  *       Allowed transitions:
  *
