@@ -1,0 +1,250 @@
+# HireFlow Frontend Simplification Plan
+
+## Purpose
+
+This document is the implementation contract for simplifying the HireFlow portfolio project in this repository. Follow it before making code changes and keep it updated if an explicitly approved scope decision changes.
+
+The goal is to make the existing React application easier for a junior React developer to understand, maintain, demonstrate, and explain in interviews, while preserving the useful candidate and company hiring workflows.
+
+This is a focused cleanup and simplification of the existing application—not a rewrite, redesign, migration, or feature-development project.
+
+## 1. Repository and Git rules
+
+- This repository, `sahil-2403/Hireflow-copy`, is the only repository in which implementation changes are allowed.
+- Work directly on the `main` branch and commit directly to `main`, as explicitly requested.
+- Do not modify, push to, or otherwise change the original `sahil-2403/Hireflow` repository.
+- Do not create a separate branch or pull request for this work.
+- Keep changes scoped to the agreed simplification plan. Do not introduce unrelated improvements.
+
+## 2. Non-negotiable constraints
+
+Do not:
+- Add TypeScript or convert existing JavaScript files to TypeScript.
+- Add RTK Query. Keep the existing Redux Toolkit approach and current API/service architecture.
+- Add tests, test frameworks, test scripts, GitHub Actions, CI/CD, or testing infrastructure.
+- Add demo accounts, demo login, demo access, or special demo-only behavior.
+- Add new product features or expand the application's scope.
+- Change backend API contracts, authentication semantics, database behavior, or authorization rules merely to simplify frontend code.
+- Replace working architecture with a new state-management, routing, form, or data-fetching library.
+- Perform broad mechanical refactors just to reduce line counts.
+- Delete code based only on a filename or assumption that it is unused.
+
+Use the existing JavaScript, React, Redux Toolkit, React Router, Axios, React Hook Form, and Zod setup. Prefer straightforward code that a junior React developer can explain confidently.
+
+## 3. Preserve the existing product workflows
+
+All workflows below are in scope to preserve. Simplification must not silently remove, weaken, or break them.
+
+### Candidate workflows
+- Candidate registration and login, including Google authentication where currently supported.
+- Email verification and password recovery.
+- Job browsing, search, filters, and pagination.
+- Job details and job applications.
+- Candidate dashboard and profile management.
+- Resume upload and existing resume management behavior.
+- Application tracking and status visibility.
+- Recommended jobs.
+- Candidate resume insights (the retained AI capability).
+
+### Company workflows
+- Company registration and authentication.
+- Company profile and dashboard.
+- Job creation and editing.
+- Applicant listing and applicant management.
+- Application details and application status updates.
+- Company job-post AI assistant (the retained AI capability).
+
+### Existing technical behavior to preserve
+- Redux Toolkit state management and existing slices where still needed.
+- Protected, guest-only, and role-based routing.
+- Cookie-based authentication, refresh behavior, CSRF handling, and Axios interceptors.
+- Existing API service boundaries and backend request/response contracts.
+- React Hook Form and Zod validation where already used.
+- Lazy-loaded routes/pages.
+- Loading, error, empty, retry, and other meaningful UI states.
+- URL-driven job search/filter state.
+- Existing stale-request protections and other correctness safeguards.
+- Accessibility behavior that is already implemented.
+
+Do not remove an existing capability from these lists without asking for explicit product approval.
+
+## 4. Phase 1 — Remove unnecessary code and UI
+
+### 4.1 Verify before deleting
+Before removing any component, asset, hook, API module, utility, route, Redux state, or dependency:
+1. Search for all imports and references.
+2. Check route registration and nested route configuration.
+3. Check lazy/dynamic imports and string-based references.
+4. Check whether it is used by a candidate or company workflow.
+5. Check whether it is used by another component indirectly.
+6. Remove it only when it is demonstrably unused or belongs to a feature explicitly listed for removal below.
+
+Remove dead imports and obsolete references as part of the same change. Do not leave broken imports or dangling navigation links.
+
+### 4.2 Remove recruiter-management functionality
+Remove the separate recruiter-management functionality identified in the existing application. First trace its routes, pages, navigation, API usage, and state dependencies. Do not remove company applicant management or any core company workflow. If a feature cannot be distinguished safely from core applicant management, stop and report the ambiguity rather than deleting it.
+
+### 4.3 Simplify company dashboard
+Remove unnecessary company dashboard analytics cards and decorative metrics that do not materially support the core job-posting and applicant-management workflow. Keep the useful dashboard information and navigation needed to manage jobs and applications.
+
+### 4.4 Simplify homepage
+Remove decorative/promotional homepage sections and visual components that add little product or portfolio value. Keep a clear explanation of HireFlow and direct paths into the candidate and company workflows. Do not remove essential navigation, authentication entry points, or useful job discovery.
+
+### 4.5 Assets and documentation
+Remove assets and documentation only when they are no longer referenced or describe features that are being removed. Update links and references when content is moved or deleted.
+
+## 5. Phase 2 — Simplify AI functionality
+
+Keep exactly these two AI product capabilities:
+
+### Candidate: Resume insights
+- Preserve the existing candidate resume insights experience and its current supported behavior.
+- Preserve the relevant UI states, API integration, and error handling.
+- Keep the implementation understandable and avoid adding new AI analysis modes.
+
+### Company: Job-post assistant
+- Preserve the existing company job-post assistant and its current supported behavior.
+- Preserve the relevant UI states, API integration, and error handling.
+- Keep the implementation understandable and avoid adding new assistant capabilities.
+
+Remove the following AI features and all associated UI, routes, state, API calls, and supporting code only after tracing dependencies:
+- Candidate job/resume fit analysis.
+- Company application resume review.
+- Interview kit generation.
+- Candidate comparison.
+- Suggested candidate shortlisting.
+- Other AI enhancements beyond candidate resume insights and the company job-post assistant.
+
+Check shared AI services and Redux state carefully. Retain shared infrastructure required by the two capabilities that remain. Do not change backend contracts just to remove frontend features.
+
+## 6. Phase 3 — Simplify authentication presentation and homepage
+
+### 6.1 Reusable authentication side panel
+- Replace duplicated or overly elaborate authentication visual panels with one small reusable `AuthSidePanel` component.
+- Use it on relevant authentication pages where the same visual purpose is served.
+- Keep it presentational and straightforward; do not turn it into a configurable design system.
+- Preserve the existing forms, validation, auth flows, redirects, and responsive behavior.
+- Avoid changing authentication logic as part of a visual cleanup.
+
+### 6.2 Homepage
+- Keep the homepage focused and concise.
+- Remove unnecessary promotional and decorative sections.
+- Preserve clear candidate/company entry points and any essential public job discovery.
+- Reuse existing components where sensible; do not add a new homepage feature.
+
+## 7. Phase 4 — Improve component and page structure
+
+Review these larger files first:
+
+- `CompanyApplicationDetailsPage.jsx`
+- `HomePage.jsx`
+- `PublicNavbar.jsx`
+- `CompanyJobApplicationsPage.jsx`
+- `JobsPage.jsx`
+- `CandidateResumeInsightsCard.jsx`
+- `CompanyJobPostAssistantCard.jsx`
+- `CandidateDashboardOverview.jsx`
+- `CompanyProfilePage.jsx`
+- `JobDetailsPage.jsx`
+
+Refactor only where it makes responsibilities and behavior easier to understand.
+
+Preferred responsibilities:
+- **Pages:** coordinate route-level data, hooks, and page composition.
+- **Components:** render focused pieces of UI and handle local presentation concerns.
+- **Hooks:** contain reusable stateful logic and effects when genuinely shared or when extraction clarifies a page.
+- **Utilities:** contain plain reusable functions without React component responsibilities.
+
+Guidelines:
+- Extract repeated UI or logic only when there is a real reuse or clarity benefit.
+- Keep one-off, simple logic close to where it is used.
+- Avoid excessive tiny components, abstraction layers, generic frameworks, and prop-heavy components.
+- Avoid changing behavior during structural refactors.
+- A page being fewer than 250 lines is a loose guideline, not a requirement. Readability and cohesion matter more than line count.
+- Do not refactor every file just for consistency; prioritize the listed files and any directly related code.
+
+## 8. Phase 5 — Small quality improvements
+
+Make only small, directly relevant improvements:
+
+### 8.1 Lint cleanup
+- Fix existing ESLint errors and warnings where the fix is clear and safe.
+- Do not disable rules globally or add broad lint suppressions to hide issues.
+- Do not add tests or CI as a way to address lint findings.
+
+### 8.2 Job-related error handling
+- Standardize duplicated job-related API error handling where practical.
+- Reuse the existing `utils/getApiError.js` helper instead of creating additional competing error helpers.
+- Preserve useful server messages and existing user-facing behavior.
+- Avoid a large global error-handling rewrite.
+
+### 8.3 Confirmation dialogs
+- Replace `window.confirm` only where the project already has a suitable dialog/modal pattern that can be reused without disproportionate work.
+- Do not add a new dialog library or build a generic modal framework solely for this cleanup.
+- If no suitable existing pattern exists, leave the current confirmation in place and report it.
+
+### 8.4 Error boundary
+- Add a small React error boundary only if it fits the current application structure cleanly.
+- Keep its fallback UI simple and useful.
+- Do not add a third-party error-monitoring service or unrelated recovery features.
+
+### 8.5 Backend wake-up messaging
+- Improve existing first-visit/backend-wake-up or cold-start messaging where the current UI already handles API availability.
+- Keep the change limited to clearer user feedback; do not add new backend infrastructure or alter retry/auth behavior.
+
+## 9. Phase 6 — Documentation and final review
+
+### 9.1 README
+Create or revise the root README to be frontend/React portfolio focused and accurate. It should explain:
+- What HireFlow does.
+- The candidate and company workflows that remain.
+- The main frontend technologies actually used.
+- The high-level React application structure and state-management approach.
+- Authentication and routing at a useful high level.
+- How to install and run the frontend and backend using the actual project scripts and environment requirements.
+- Any required environment-variable setup without exposing real secrets.
+- The retained AI capabilities and any required configuration.
+- Known limitations or manual setup requirements.
+
+Do not claim that the project has features, integrations, deployment, or verification that have not been confirmed. Avoid presenting the project primarily as a full-stack/MERN showcase; emphasize the React frontend while accurately acknowledging the backend.
+
+### 9.2 Documentation cleanup
+- Remove or update docs that describe deleted features.
+- Update architecture/setup instructions when the implementation changes.
+- Keep documentation concise and consistent with the actual repository.
+
+### 9.3 Final review
+Manually inspect the affected routes and code paths where practical. Review candidate and company workflows against the preservation lists in Section 3. Check imports, route references, navigation, environment setup, and build/lint commands where available.
+
+There is intentionally no test-suite requirement. Do not add tests, and do not claim that tests were run or passed. Report exactly what was and was not verified. Do not claim a build or lint check passed unless it was actually run and its result observed.
+
+## 10. Implementation workflow
+
+For each phase:
+1. Inspect the relevant existing code and its dependencies before editing.
+2. Identify the smallest safe set of changes that satisfies the plan.
+3. Make changes only in this repository on `main`.
+4. Keep commits focused and use clear messages.
+5. Review the resulting diff for accidental behavior changes, unrelated formatting, broken references, or changes to backend contracts.
+6. Update this document if a scope detail is explicitly approved to change.
+7. Report completed work, files/areas changed, verification performed, unresolved issues, and the next phase.
+
+Do not begin a later phase by assuming an earlier phase is complete. Track progress explicitly in the implementation updates.
+
+## 11. Definition of done
+
+The simplification is complete when:
+- The two retained AI capabilities work as before.
+- All preserved candidate and company workflows remain represented and their affected paths have been reviewed.
+- Explicitly removed features and their dead supporting code are gone without deleting shared dependencies.
+- The authentication UI and homepage are simpler without changing auth behavior.
+- The prioritized large files have been reviewed and refactored only where useful.
+- Small quality improvements in Section 8 have been applied where safe and appropriate, with any skipped items explained.
+- README and related docs accurately describe the simplified application.
+- No TypeScript, RTK Query, tests/testing framework, CI/CD, demo access, or unrelated product features have been introduced.
+- All changes exist only in `sahil-2403/Hireflow-copy` on `main`.
+- Verification claims are accurate and limitations are documented.
+
+---
+
+**Source of truth:** This file governs the agreed simplification work. When implementation details are unclear, inspect the existing code first. If a decision would remove or materially change a preserved workflow, alter backend contracts, or expand product scope, pause and ask for approval rather than guessing.
