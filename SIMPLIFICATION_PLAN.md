@@ -233,7 +233,30 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
-### Phase 8 — Cross-repository stale-code audit (complete)
+### Phase 9 — Complete recruiter removal (in progress)
+
+User-approved scope update:
+- HireFlow supports only candidate and company-owner accounts. Recruiters are not a supported account type.
+- No existing data needs to be preserved. Do not add migration scripts, compatibility layers, legacy-role handling, fallback behavior, historical recruiter-data preservation, or data-cleanup code.
+- Company owners retain their existing company profile, job, and applicant workflows, including their own company-admin profile.
+
+Completed in this follow-up on `main`:
+- Removed `RECRUITER` from backend and frontend role constants and role display handling.
+- Removed recruiter dashboard redirection and restricted company frontend routes to `OWNER`.
+- Removed the recruiter model.
+- Replaced recruiter-aware company access with owner-only company access.
+- Restricted company, job, application, analytics, and AI company-side routes to `OWNER`.
+- Simplified company-admin profile service and presentation; removed recruiter-specific display behavior and response fields.
+- Updated README and Redux architecture documentation to describe company-owner-only workflows.
+- Removed the recruiter model import and recruiter fixture creator from the shared test helper.
+
+Still outstanding:
+- Remove recruiter-only tests and stale recruiter fixtures from existing integration test files without deleting retained owner workflow coverage.
+- Perform a final repository-wide source, test, and documentation reference audit; update remaining generic company-member wording where it implies multiple company roles.
+- Review the resulting diff and verify no deleted recruiter model imports or `ROLES.RECRUITER` references remain.
+- No tests, lint, or build have been run; do not claim runtime verification.
+
+### Phase 8 — Cross-repository stale-code audit (complete for the original simplification scope; recruiter removal follow-up in progress)
 
 Static reference audit performed against the current repository tree:
 - Reviewed all 109 backend JavaScript/MJS source and test files for references to retired AI features, application snapshots, deleted model names, removed analytics endpoints, recruiter-management APIs, and removed environment keys.
@@ -241,7 +264,7 @@ Static reference audit performed against the current repository tree:
 - Removed the stale candidate dashboard job-fit promotion and the unused homepage AI showcase that still described retired shortlist, interview-kit, comparison, and job-fit capabilities.
 - Updated the job-recommendation enhancement label to describe its actual behavior: deterministic job matching can use stored resume insights without generating another AI result.
 - Updated old test setup/configuration references and removed tests that exclusively targeted deleted endpoints/features. Existing tests were not run and no new tests were added.
-- This audit predates the user's later decision to remove the recruiter role and company-member profile support completely; a new full recruiter-reference audit is required.
+- The later recruiter-removal audit found and removed active application-code references from role routing, company access, company/job/application/analytics/AI route authorization, and company-admin profile presentation. A final repository-wide reference audit and recruiter-specific test cleanup remain outstanding.
 
 Audit limitations:
 - This was a source/reference audit, not runtime verification. It does not prove that the application builds or that the retained workflows work at runtime.
@@ -256,7 +279,7 @@ Removed backend implementation that existed only for explicitly retired frontend
 - Related AI controller methods, API routes, validation schemas, prompt builders, usage feature keys/limits, environment validation, and OpenAPI documentation.
 - Application list/detail response fields and application-service dependencies that exposed the retired shortlist, comparison, resume-review, and interview-kit features.
 - The retired AI resume-fit integration from recommendations. Candidate recommended jobs and the deterministic match breakdown remain; stored resume insights can still contribute to deterministic matching.
-- Owner-facing recruiter create/list/activate/deactivate endpoints and their company controller/service/validation code. The recruiter model and company-member self-profile support remain because active recruiter accounts still use them.
+- All recruiter functionality is being removed: recruiter role, recruiter model, recruiter company access, recruiter profile handling, and recruiter authorization on company/job/application/analytics/AI routes. Company-owner profile editing remains company-admin-only.
 - Unused analytics endpoints for hiring funnel, top jobs, top applicants, and candidate overview. The company overview endpoint used by the current dashboard remains.
 
 Data compatibility:
@@ -363,7 +386,7 @@ Cleanup decisions:
 
 Verification so far:
 - Confirmed on GitHub that the recruiter route, navigation link, page files, recruiter Redux references, and recruiter API methods are removed from the active frontend code.
-- Confirmed the recruiter role remains in role-based routing.
+- The recruiter role was subsequently removed from role-based routing and account constants.
 - Confirmed the homepage and dashboard imports have no obvious unused imports in the inspected files.
 - No build or lint command has been run. No tests have been added or run, in accordance with the project instructions.
 
