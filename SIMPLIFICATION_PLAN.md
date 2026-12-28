@@ -156,8 +156,9 @@ Preferred responsibilities:
 - **Utilities:** contain plain reusable functions without React component responsibilities.
 
 Guidelines:
-- Extract repeated UI or logic only when there is a real reuse or clarity benefit.
-- Keep one-off, simple logic close to where it is used.
+- Extract repeated UI or logic when there is a real reuse or clarity benefit.
+- Keep one-off, simple logic close to where it is used; however, split very large files by cohesive responsibility even when the extracted component is used once. A one-use component is justified when it meaningfully separates page composition, stateful orchestration, navigation behavior, or a substantial presentation section.
+- For files approaching or exceeding 500 lines, actively review whether distinct responsibilities should move into a small number of focused modules. Do not keep an oversized file intact merely to avoid one-use components.
 - Avoid excessive tiny components, abstraction layers, generic frameworks, and prop-heavy components.
 - Avoid changing behavior during structural refactors.
 - A page being fewer than 250 lines is a loose guideline, not a requirement. Readability and cohesion matter more than line count.
