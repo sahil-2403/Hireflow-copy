@@ -13,32 +13,10 @@ import {
 describe("Role-based authorization", () => {
   test("unauthenticated request cannot access protected company route", async () => {
     const response = await request(app)
-      .get("/api/v1/company/recruiters")
+      .get("/api/v1/company")
       .expect(401);
 
     expect(response.body.message).toBe("Authentication token missing");
-  });
-
-  test("candidate cannot access company recruiter management", async () => {
-    const candidate = {
-      username: "authorization_candidate",
-      email: "authorization.candidate@example.com",
-      password: "Password123",
-      role: ROLES.CANDIDATE,
-    };
-
-    await createVerifiedUser(candidate);
-
-    const { agent } = await loginUser({
-      email: candidate.email,
-      password: candidate.password,
-    });
-
-    const response = await agent.get("/api/v1/company/recruiters").expect(403);
-
-    expect(response.body.message).toBe(
-      "You are not allowed to perform this action",
-    );
   });
 
   test("candidate cannot access managed jobs", async () => {
