@@ -4,7 +4,7 @@ import MatchBreakdownCard from "../../components/application/MatchBreakdownCard"
 import SkillMatchList from "../../components/application/SkillMatchList";
 import { Card, CardBody } from "../../components/ui/Card";
 
-import { InformationCardHeader } from "./CompanyApplicationOverviewCards";
+import { InformationCardHeader } from "./CompanyApplicationDetailsShared";
 
 const getMatchScore = (match) => {
   const score = Number(match?.matchScore);
