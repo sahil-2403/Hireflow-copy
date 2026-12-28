@@ -98,7 +98,7 @@ router.get(
  */
 router.post(
   "/jobs/post-suggestions",
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   validate(jobPostSuggestionSchema),
   generateJobPostSuggestions,
 );
