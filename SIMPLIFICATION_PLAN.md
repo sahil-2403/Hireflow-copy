@@ -233,6 +233,21 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
+### Phase 2 — AI feature simplification (complete)
+
+Completed in `main`:
+- Retained only candidate resume insights and the company job-post assistant in the active frontend AI experience.
+- Removed candidate job/resume fit UI, company application resume review, interview-kit generation, candidate comparison, and suggested shortlisting.
+- Removed the related page integrations, applicant comparison selection controls, AI Redux thunks/state tracking, and frontend API methods.
+- Preserved the candidate's existing deterministic job-match breakdown; it is not the removed AI resume-fit feature.
+- Preserved the shared AI card/usage UI and backend AI routes/services. Backend endpoints and contracts were not changed.
+
+Verification so far:
+- Confirmed the five removed AI component files are absent from the frontend tree.
+- Inspected the affected candidate job-details, company application-details, and company job-applications pages; no references to the removed AI components or thunks remain in those files.
+- Confirmed the AI slice now tracks only the retained candidate resume-insights operations plus the existing job-post-suggestion state.
+- No build or lint command has been run. No tests have been added or run, in accordance with the project instructions.
+
 ### Phase 1 — Primary UI simplification (complete)
 
 Completed in `main`:
