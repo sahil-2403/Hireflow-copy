@@ -147,7 +147,7 @@ const router = express.Router();
  *           example: Company Administrator
  */
 
-router.use(authenticate, authorize(ROLES.OWNER, ROLES.RECRUITER));
+router.use(authenticate, authorize(ROLES.OWNER));
 
 /**
  * @openapi
@@ -165,7 +165,7 @@ router.use(authenticate, authorize(ROLES.OWNER, ROLES.RECRUITER));
  *
  *       - Authentication-account identity
  *       - Company summary
- *       - Owner or recruiter profile information
+ *       - Company administrator profile information
  *     security:
  *       - cookieAuth: []
  *     responses:
