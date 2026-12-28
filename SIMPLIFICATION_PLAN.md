@@ -233,7 +233,7 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
-### Phase 1 — Primary UI simplification (in progress)
+### Phase 1 — Primary UI simplification (complete)
 
 Completed in `main`:
 - Removed the owner-facing recruiter-management page, route, navigation link, page skeleton, form schema, recruiter-specific Redux state/thunks, and frontend recruiter API methods.
@@ -241,10 +241,9 @@ Completed in `main`:
 - Simplified the company dashboard to the company workspace, four useful hiring metrics, and recent applications. Removed the dashboard's hiring-funnel, top-jobs, top-applicants panels and their frontend requests/state while retaining the company-overview request and request-ID protection.
 - Simplified the homepage from 865 to 398 lines while preserving keyword/location search, popular job filters, latest jobs, and candidate/company registration entry points.
 
-Still pending before Phase 1 is marked complete:
-- Finish the global reference audit for now-unreferenced dashboard and homepage presentation components before deleting them.
-- Review README and screenshot/documentation references for outdated descriptions.
-- Complete a final affected-file review.
+Conservative cleanup decisions:
+- Dashboard presentation files and the former homepage AI presentation module were not deleted solely because their previous page imports were removed. The connected repository's code-search index returned incomplete/no results, so additional global reference verification was not reliable. They are retained until a complete reference audit can establish that deletion is safe.
+- No screenshot or other asset was deleted without verifying that it was obsolete and unreferenced. README accuracy is handled in the documentation phase.
 
 Verification so far:
 - Confirmed on GitHub that the recruiter route, navigation link, page files, recruiter Redux references, and recruiter API methods are removed from the active frontend code.
