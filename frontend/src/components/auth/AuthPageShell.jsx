@@ -128,13 +128,13 @@ const AuthPageShell = ({
 
           "lg:min-h-[calc(100dvh-4rem)]",
           "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
-          "lg:items-center lg:gap-10",
+          "lg:items-start lg:gap-10",
         ].join(" ")}
       >
         <div
           className={[
             "relative flex min-w-0",
-            "min-h-55 flex-col justify-center",
+            "min-h-55 flex-col justify-center lg:justify-start",
             "px-4 pb-4 pt-6",
 
             "sm:min-h-60",
@@ -143,7 +143,7 @@ const AuthPageShell = ({
             "lg:min-h-[calc(100dvh-4rem)]",
             "lg:px-8 lg:py-10",
 
-            "xl:px-10 xl:py-12",
+            "xl:px-10 xl:py-10",
           ].join(" ")}
         >
           {scene}
