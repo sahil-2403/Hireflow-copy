@@ -60,7 +60,7 @@ const CompanyApplicationDetailsPage = () => {
 
   const [updatingStatus, setUpdatingStatus] = useState("");
 
-  const [selectedNextStatus, setSelectedNextStatus] = useState("");
+  const [statusSelection, setStatusSelection] = useState({ details: null, value: "" });
 
   const [openingResume, setOpeningResume] = useState(false);
 
@@ -78,23 +78,24 @@ const CompanyApplicationDetailsPage = () => {
   const match = details?.match;
 
   const allowedNextStatuses = details?.allowedNextStatuses ?? [];
-  const effectiveSelectedNextStatus = allowedNextStatuses.includes(selectedNextStatus)
-    ? selectedNextStatus
-    : allowedNextStatuses[0] || "";
+  const selectedNextStatus =
+    statusSelection.details === details
+      ? statusSelection.value
+      : allowedNextStatuses[0] || "";
 
   const candidateName = details
     ? getCandidateName(candidate, candidateUser)
     : "Candidate";
 
   const handleStatusUpdate = async () => {
-    if (!effectiveSelectedNextStatus || updatingStatus) {
+    if (!selectedNextStatus || updatingStatus) {
       return;
     }
 
     const confirmed = window.confirm(
       `Move this application from ${getApplicationStatusLabel(
         application?.status,
-      )} to ${getApplicationStatusLabel(effectiveSelectedNextStatus)}?`,
+      )} to ${getApplicationStatusLabel(selectedNextStatus)}?`,
     );
 
     if (!confirmed) {
@@ -102,12 +103,12 @@ const CompanyApplicationDetailsPage = () => {
     }
 
     try {
-      setUpdatingStatus(effectiveSelectedNextStatus);
+      setUpdatingStatus(selectedNextStatus);
 
       const result = await dispatch(
         changeManagedApplicationStatus({
           applicationId,
-          status: effectiveSelectedNextStatus,
+          status: selectedNextStatus,
         }),
       ).unwrap();
 
@@ -207,9 +208,9 @@ const CompanyApplicationDetailsPage = () => {
           <ApplicationStageCard
             application={application}
             allowedNextStatuses={allowedNextStatuses}
-            selectedNextStatus={effectiveSelectedNextStatus}
+            selectedNextStatus={selectedNextStatus}
             updatingStatus={updatingStatus}
-            onNextStatusChange={setSelectedNextStatus}
+            onNextStatusChange={(value) => setStatusSelection({ details, value })}
             onUpdateStatus={handleStatusUpdate}
           />
 
