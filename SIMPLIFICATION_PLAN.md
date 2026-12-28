@@ -24,7 +24,7 @@ Do not:
 - Add tests, test frameworks, test scripts, GitHub Actions, CI/CD, or testing infrastructure.
 - Add demo accounts, demo login, demo access, or special demo-only behavior.
 - Add new product features or expand the application's scope.
-- Change backend API contracts, authentication semantics, database behavior, or authorization rules merely to simplify frontend code.
+- Do not change backend API contracts, authentication semantics, database behavior, or authorization rules for retained workflows merely to simplify frontend code. Exception: when a feature is explicitly removed in this plan, remove its exclusively used backend endpoints and implementation together after tracing dependencies. Preserve shared services and all contracts needed by retained workflows.
 - Replace working architecture with a new state-management, routing, form, or data-fetching library.
 - Perform broad mechanical refactors just to reduce line counts.
 - Delete code based only on a filename or assumption that it is unused.
@@ -58,7 +58,7 @@ All workflows below are in scope to preserve. Simplification must not silently r
 - Redux Toolkit state management and existing slices where still needed.
 - Protected, guest-only, and role-based routing.
 - Cookie-based authentication, refresh behavior, CSRF handling, and Axios interceptors.
-- Existing API service boundaries and backend request/response contracts.
+- Existing API service boundaries and backend request/response contracts for retained workflows.
 - React Hook Form and Zod validation where already used.
 - Lazy-loaded routes/pages.
 - Loading, error, empty, retry, and other meaningful UI states.
@@ -82,10 +82,10 @@ Before removing any component, asset, hook, API module, utility, route, Redux st
 Remove dead imports and obsolete references as part of the same change. Do not leave broken imports or dangling navigation links.
 
 ### 4.2 Remove recruiter-management functionality
-Remove the separate recruiter-management functionality identified in the existing application. First trace its routes, pages, navigation, API usage, and state dependencies. Do not remove company applicant management or any core company workflow. If a feature cannot be distinguished safely from core applicant management, stop and report the ambiguity rather than deleting it.
+Remove the separate recruiter-management functionality identified in the existing application, including owner-facing recruiter creation/listing/activation APIs. Preserve recruiter accounts, the recruiter role, company-member self-profile endpoints, role-based access, and recruiter access to jobs and applicant management. Do not remove company applicant management or any core company workflow.
 
 ### 4.3 Simplify company dashboard
-Remove unnecessary company dashboard analytics cards and decorative metrics that do not materially support the core job-posting and applicant-management workflow. Keep the useful dashboard information and navigation needed to manage jobs and applications.
+Remove unnecessary company dashboard analytics cards and decorative metrics that do not materially support the core job-posting and applicant-management workflow. Remove backend analytics endpoints that exclusively served removed panels and are not used by retained frontend workflows. Keep the company overview endpoint and useful dashboard information.
 
 ### 4.4 Simplify homepage
 Remove decorative/promotional homepage sections and visual components that add little product or portfolio value. Keep a clear explanation of HireFlow and direct paths into the candidate and company workflows. Do not remove essential navigation, authentication entry points, or useful job discovery.
@@ -115,7 +115,7 @@ Remove the following AI features and all associated UI, routes, state, API calls
 - Suggested candidate shortlisting.
 - Other AI enhancements beyond candidate resume insights and the company job-post assistant.
 
-Check shared AI services and Redux state carefully. Retain shared infrastructure required by the two capabilities that remain. Do not change backend contracts just to remove frontend features.
+Check shared AI services, persistence, and Redux state carefully. Retain shared infrastructure required by the two capabilities that remain. Remove backend endpoints, validation, persistence fields, prompts, and service logic that exist exclusively for the removed AI features. Preserve candidate resume insights, the company job-post assistant, deterministic job matching, and their required contracts.
 
 ## 6. Phase 3 — Simplify authentication presentation and homepage
 
@@ -233,7 +233,39 @@ Do not begin a later phase by assuming an earlier phase is complete. Track progr
 
 ## Implementation progress
 
-### Phase 6 — Documentation and final repository review (complete)
+### Phase 8 — Cross-repository stale-code audit (complete)
+
+Static reference audit performed against the current repository tree:
+- Reviewed all 109 backend JavaScript/MJS source and test files for references to retired AI features, application snapshots, deleted model names, removed analytics endpoints, recruiter-management APIs, and removed environment keys.
+- Reviewed all 164 frontend JavaScript/JSX source files for deleted AI components, thunks, API methods, state fields, route names, and obsolete feature copy.
+- Removed the stale candidate dashboard job-fit promotion and the unused homepage AI showcase that still described retired shortlist, interview-kit, comparison, and job-fit capabilities.
+- Updated the job-recommendation enhancement label to describe its actual behavior: deterministic job matching can use stored resume insights without generating another AI result.
+- Updated old test setup/configuration references and removed tests that exclusively targeted deleted endpoints/features. Existing tests were not run and no new tests were added.
+- Confirmed the remaining references to recruiter accounts are for the retained recruiter role, company-member self-profile, and access to company jobs/applications—not recruiter administration.
+
+Audit limitations:
+- This was a source/reference audit, not runtime verification. It does not prove that the application builds or that the retained workflows work at runtime.
+- No tests, lint, or build commands were run, as instructed / unavailable in the current environment.
+
+### Phase 7 — Backend removal of retired features (complete)
+
+Removed backend implementation that existed only for explicitly retired frontend capabilities:
+- Candidate job-specific AI resume-fit generation and its cached JobResumeFit model.
+- Company application resume-review and interview-kit eligibility/generation integrations, including application snapshot schema fields.
+- Candidate comparison and suggested-shortlist services and their persistence models.
+- Related AI controller methods, API routes, validation schemas, prompt builders, usage feature keys/limits, environment validation, and OpenAPI documentation.
+- Application list/detail response fields and application-service dependencies that exposed the retired shortlist, comparison, resume-review, and interview-kit features.
+- The retired AI resume-fit integration from recommendations. Candidate recommended jobs and the deterministic match breakdown remain; stored resume insights can still contribute to deterministic matching.
+- Owner-facing recruiter create/list/activate/deactivate endpoints and their company controller/service/validation code. The recruiter model and company-member self-profile support remain because active recruiter accounts still use them.
+- Unused analytics endpoints for hiring funnel, top jobs, top applicants, and candidate overview. The company overview endpoint used by the current dashboard remains.
+
+Data compatibility:
+- No database migration or destructive data cleanup was performed.
+- Existing stored application fields from the retired features are not migrated or deleted from MongoDB; they are no longer part of the active application schema or application-service behavior.
+- The legacy APPLICATION_RESUME resume-analysis source enum remains to avoid invalidating historical records, but no new application-resume analysis is generated by the retained backend.
+- Existing recruiter accounts and data remain; only owner-facing management endpoints were removed.
+
+### Phase 6 — Documentation and frontend review (complete)
 
 Completed in `main`:
 - Rewrote the root README as a frontend-focused guide for the simplified repository.
@@ -245,10 +277,10 @@ Completed in `main`:
 
 Final repository review:
 - Confirmed the default branch is `main` and the latest changes are in `sahil-2403/Hireflow-copy`.
-- Confirmed the recruiter-management page/schema/skeleton, removed AI components, and old authentication visual-panel components are absent from the current tree.
+- Confirmed the recruiter-management page/schema/skeleton, removed AI components, old authentication visual-panel components, and obsolete homepage AI showcase are absent from the current tree.
 - Confirmed only the two retained AI feature cards remain in the AI component folder.
 - Confirmed no TypeScript files or GitHub workflow files were added.
-- Confirmed the backend directory was not changed during this simplification work.
+- Backend cleanup was subsequently completed in Phases 7 and 8; see the detailed backend change and audit records below.
 - Confirmed the README and Redux architecture document describe the current frontend scope.
 - All work was committed directly to the new repository's `main` branch, as requested. The original `sahil-2403/Hireflow` repository was not modified.
 
@@ -309,7 +341,7 @@ Completed in `main`:
 - Removed candidate job/resume fit UI, company application resume review, interview-kit generation, candidate comparison, and suggested shortlisting.
 - Removed the related page integrations, applicant comparison selection controls, AI Redux thunks/state tracking, and frontend API methods.
 - Preserved the candidate's existing deterministic job-match breakdown; it is not the removed AI resume-fit feature.
-- Preserved the shared AI card/usage UI and backend AI routes/services. Backend endpoints and contracts were not changed.
+- Preserved shared AI provider/usage infrastructure and the two retained backend workflows. Removed the backend endpoints and feature-specific services, prompts, schemas, usage keys/limits, persistence fields, and cached-result models belonging only to the retired AI features.
 
 Verification so far:
 - Confirmed the five removed AI component files are absent from the frontend tree.
@@ -321,13 +353,14 @@ Verification so far:
 
 Completed in `main`:
 - Removed the owner-facing recruiter-management page, route, navigation link, page skeleton, form schema, recruiter-specific Redux state/thunks, and frontend recruiter API methods.
-- Preserved the `RECRUITER` role and its existing access to company dashboard, jobs, profile, and application workflows. Backend recruiter endpoints and authorization behavior were not changed.
+- Preserved the `RECRUITER` role and its existing access to company dashboard, jobs, company-member self-profile, and application workflows. Removed only owner-facing recruiter-management endpoints and their supporting validation/service/controller code.
 - Simplified the company dashboard to the company workspace, four useful hiring metrics, and recent applications. Removed the dashboard's hiring-funnel, top-jobs, top-applicants panels and their frontend requests/state while retaining the company-overview request and request-ID protection.
 - Simplified the homepage from 865 to 398 lines while preserving keyword/location search, popular job filters, latest jobs, and candidate/company registration entry points.
 
-Conservative cleanup decisions:
-- Dashboard presentation files and the former homepage AI presentation module were not deleted solely because their previous page imports were removed. The connected repository's code-search index returned incomplete/no results, so additional global reference verification was not reliable. They are retained until a complete reference audit can establish that deletion is safe.
-- No screenshot or other asset was deleted without verifying that it was obsolete and unreferenced. README accuracy is handled in the documentation phase.
+Cleanup decisions:
+- The former homepage AI presentation module was deleted after the simplified homepage was inspected and no longer referenced it.
+- SuggestedJobsEnhancementCard remains because it presents deterministic recommendations that use stored candidate resume insights; its label now describes resume-informed suggestions rather than presenting it as a separate AI feature.
+- No screenshot or other binary asset was deleted because its visual accuracy and references were not verified.
 
 Verification so far:
 - Confirmed on GitHub that the recruiter route, navigation link, page files, recruiter Redux references, and recruiter API methods are removed from the active frontend code.
