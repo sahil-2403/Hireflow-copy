@@ -40,29 +40,6 @@ const companiesSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    const addRequestCases = (thunk, section, getPayload = (payload) => payload) => {
-      builder
-        .addCase(thunk.pending, (state, action) => {
-          state[section].status = "loading";
-          state[section].error = null;
-          state[section].currentRequestId = action.meta.requestId;
-        })
-        .addCase(thunk.fulfilled, (state, action) => {
-          if (state[section].currentRequestId !== action.meta.requestId) return;
-          state[section].data = getPayload(action.payload);
-          state[section].status = "success";
-          state[section].error = null;
-          state[section].currentRequestId = null;
-        })
-        .addCase(thunk.rejected, (state, action) => {
-          if (state[section].currentRequestId !== action.meta.requestId) return;
-          state[section].status = "error";
-          state[section].error =
-            action.payload || { message: "The request could not be completed." };
-          state[section].currentRequestId = null;
-        });
-    };
-
     builder
       .addCase(fetchMyCompany.pending, (state, action) => {
         state.profile.status = "loading";

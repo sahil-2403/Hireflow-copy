@@ -143,16 +143,13 @@ const CompanyDashboardPage = () => {
   const canManageCompany = user?.role === ROLES.OWNER;
 
   const jobs = overview?.jobs ?? {
-    totalJobs: 0,
     openJobs: 0,
-    closedJobs: 0,
   };
 
   const applications = overview?.applications ?? {
     totalApplications: 0,
     uniqueCandidates: 0,
     hiredCandidates: 0,
-    rejectedApplications: 0,
   };
 
   const recentApplications = overview?.recentApplications ?? [];

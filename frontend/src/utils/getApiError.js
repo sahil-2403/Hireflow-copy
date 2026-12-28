@@ -32,7 +32,8 @@ const getApiError = (error) => {
   if (error.request) {
     return {
       statusCode: null,
-      message: "Unable to reach the server. Check your connection, then try again. If the service is starting up, it may take a moment to respond.",
+      message:
+        "Unable to reach the server. Check your connection, then try again. If the service is starting up, it may take a moment to respond.",
       errors: [],
     };
   }
