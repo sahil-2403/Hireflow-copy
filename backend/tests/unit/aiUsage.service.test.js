@@ -87,13 +87,13 @@ describe("AI usage service", () => {
       featureKey: AI_FEATURE_KEYS.RESUME_ANALYSIS,
     });
 
-    const jobFitUsage = await consumeAiUsage({
+    const jobPostUsage = await consumeAiUsage({
       userId,
       featureKey: AI_FEATURE_KEYS.JOB_POST_SUGGESTION,
     });
 
-    expect(jobFitUsage.used).toBe(1);
-    expect(jobFitUsage.remaining).toBe(2);
+    expect(jobPostUsage.used).toBe(1);
+    expect(jobPostUsage.remaining).toBe(4);
 
     const totalUsageRows = await AiUsage.countDocuments({
       userId,

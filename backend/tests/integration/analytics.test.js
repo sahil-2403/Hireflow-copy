@@ -159,7 +159,7 @@ const createApplication = async ({
 };
 
 describe("Analytics API", () => {
-  test("company overview returns correct job, application, recruiter, and recent application totals", async () => {
+  test("company overview returns correct job, application, and recent application totals", async () => {
     const { owner, company, ownerSession } =
       await setupCompany("overview");
 
@@ -232,7 +232,6 @@ describe("Analytics API", () => {
     });
 
     expect(response.body.data.recentApplications).toHaveLength(2);
-
   });
 
   test("company overview returns safe zero counts when company has no jobs or applications", async () => {
