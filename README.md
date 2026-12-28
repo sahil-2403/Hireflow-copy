@@ -28,7 +28,7 @@ This repository contains a simplified React frontend intended to be understandab
 - Update application statuses and review application history.
 - Use the AI job-post assistant while creating or editing a job.
 
-Existing recruiter accounts retain their role-based access to company workflows. The simplified frontend does not include a recruiter-management screen.
+HireFlow supports candidate and company-owner accounts only. Company owners manage their company's jobs and applications directly; there is no recruiter role or recruiter-management functionality.
 
 ### AI features exposed in the frontend
 
