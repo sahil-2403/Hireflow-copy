@@ -18,10 +18,6 @@ import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { fetchManagedJobApplications } from "../../features/applications/applicationsThunks";
 import { selectManagedJobApplications } from "../../features/applications/applicationsSlice";
 
-import CompanyCandidateComparisonCard from "../../components/ai/CompanyCandidateComparisonCard";
-
-import CompanySuggestedShortlistCard from "../../components/ai/CompanySuggestedShortlistCard";
-
 import CompanyApplicantRow from "../../components/company/CompanyApplicantRow";
 
 import JobStatusBadge from "../../components/company/JobStatusBadge";
@@ -323,16 +319,6 @@ const CompanyJobApplicationsPage = () => {
 
   const [openingResumeId, setOpeningResumeId] = useState(null);
 
-  const [activeAiPanelState, setActiveAiPanelState] = useState({
-    jobId,
-    panel: null,
-  });
-
-  const [comparisonSelectionState, setComparisonSelectionState] = useState({
-    jobId: null,
-    candidates: [],
-  });
-
   useEffect(() => {
     const sortOption = getSortOptionByValue(
       SORT_OPTIONS,
@@ -366,10 +352,6 @@ const CompanyJobApplicationsPage = () => {
 
   const summary = applicationsData?.summary;
 
-  const aiSuggestedShortlist = applicationsData?.aiSuggestedShortlist;
-
-  const aiCandidateComparison = applicationsData?.aiCandidateComparison;
-
   const hasLoadedData = applicationsData !== null;
 
   const isInitialLoading = requestStatus === "loading" && !hasLoadedData;
@@ -385,25 +367,6 @@ const CompanyJobApplicationsPage = () => {
       }),
     [search, selectedStatus, sortValue],
   );
-
-  const activeAiPanel =
-    activeAiPanelState.jobId === jobId ? activeAiPanelState.panel : null;
-
-  const selectedComparisonCandidates =
-    comparisonSelectionState.jobId === jobId
-      ? comparisonSelectionState.candidates
-      : [];
-
-  const eligibleComparisonIdSet = new Set(
-    (aiCandidateComparison?.eligibleApplicationIds || []).map(String),
-  );
-
-  const selectedComparisonIdSet = new Set(
-    selectedComparisonCandidates.map((candidate) => candidate.applicationId),
-  );
-
-  const maximumComparisonCandidates =
-    Number(aiCandidateComparison?.maximumCandidates) || 0;
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
@@ -438,77 +401,6 @@ const CompanyJobApplicationsPage = () => {
     }
 
     setPage(1);
-  };
-
-  const handleToggleComparison = (application) => {
-    const applicationId = String(application._id || application.id);
-
-    if (!eligibleComparisonIdSet.has(applicationId)) {
-      return;
-    }
-
-    setComparisonSelectionState((currentState) => {
-      const currentCandidates =
-        currentState.jobId === jobId ? currentState.candidates : [];
-
-      const alreadySelected = currentCandidates.some(
-        (candidate) => candidate.applicationId === applicationId,
-      );
-
-      if (alreadySelected) {
-        return {
-          jobId,
-
-          candidates: currentCandidates.filter(
-            (candidate) => candidate.applicationId !== applicationId,
-          ),
-        };
-      }
-
-      if (
-        maximumComparisonCandidates < 2 ||
-        currentCandidates.length >= maximumComparisonCandidates
-      ) {
-        return {
-          jobId,
-
-          candidates: currentCandidates,
-        };
-      }
-
-      return {
-        jobId,
-
-        candidates: [
-          ...currentCandidates,
-
-          {
-            applicationId,
-
-            candidateName: getCandidateName(application.candidate),
-
-            headline: application.candidate?.headline || null,
-
-            match: application.match || null,
-          },
-        ],
-      };
-    });
-  };
-
-  const handleRemoveComparisonCandidate = (applicationId) => {
-    setComparisonSelectionState((currentState) => {
-      const currentCandidates =
-        currentState.jobId === jobId ? currentState.candidates : [];
-
-      return {
-        jobId,
-
-        candidates: currentCandidates.filter(
-          (candidate) => candidate.applicationId !== applicationId,
-        ),
-      };
-    });
   };
 
   const handleViewResume = async (application) => {
@@ -563,52 +455,7 @@ const CompanyJobApplicationsPage = () => {
 
       <PipelineSummary summary={summary} />
 
-      <section className="grid min-w-0 gap-5 lg:grid-cols-2 lg:items-stretch">
-        <CompanySuggestedShortlistCard
-          key={`shortlist-${jobId}`}
-          jobId={jobId}
-          availability={aiSuggestedShortlist}
-          isResultVisible={activeAiPanel === "shortlist"}
-          resultsContainerId="company-ai-results"
-          onResultVisibilityChange={(isVisible) =>
-            setActiveAiPanelState({
-              jobId,
-              panel: isVisible ? "shortlist" : null,
-            })
-          }
-        />
-
-        <CompanyCandidateComparisonCard
-          key={`comparison-${jobId}`}
-          jobId={jobId}
-          availability={aiCandidateComparison}
-          selectedApplications={selectedComparisonCandidates}
-          isResultVisible={activeAiPanel === "comparison"}
-          resultsContainerId="company-ai-results"
-          onResultVisibilityChange={(isVisible) =>
-            setActiveAiPanelState({
-              jobId,
-              panel: isVisible ? "comparison" : null,
-            })
-          }
-          onRemoveSelected={handleRemoveComparisonCandidate}
-          onClearSelected={() =>
-            setComparisonSelectionState({
-              jobId,
-              candidates: [],
-            })
-          }
-        />
-      </section>
-
-      <div
-        id="company-ai-results"
-        aria-live="polite"
-        className={activeAiPanel ? "min-w-0" : "hidden"}
-      />
-
-      {!activeAiPanel && (
-        <Card>
+      <Card>
           <CardBody className="p-0">
             <header className="border-b border-slate-100 p-4 sm:p-5">
               <form
@@ -725,9 +572,7 @@ const CompanyJobApplicationsPage = () => {
               </div>
             ) : (
               <>
-                <div className="hidden border-b items-start border-slate-100 bg-slate-50/60 px-5 py-2.5 text-xs font-medium uppercase tracking-wide text-slate-500 xl:grid xl:grid-cols-[0.4fr_1.4fr_1fr_0.4fr_1fr_auto] xl:gap-4">
-                  <span>Compare</span>
-
+                <div className="hidden border-b items-start border-slate-100 bg-slate-50/60 px-5 py-2.5 text-xs font-medium uppercase tracking-wide text-slate-500 xl:grid xl:grid-cols-[1.4fr_1fr_0.4fr_1fr_auto] xl:gap-4">
                   <span>Candidate</span>
 
                   <span>Skills</span>
@@ -752,29 +597,12 @@ const CompanyJobApplicationsPage = () => {
                       application._id || application.id,
                     );
 
-                    const eligible = eligibleComparisonIdSet.has(applicationId);
-
-                    const selected = selectedComparisonIdSet.has(applicationId);
-
-                    const limitReached =
-                      maximumComparisonCandidates > 0 &&
-                      selectedComparisonCandidates.length >=
-                        maximumComparisonCandidates;
-
                     return (
                       <CompanyApplicantRow
                         key={applicationId}
                         jobId={jobId}
                         application={application}
-                        isComparisonEligible={eligible}
-                        isSelectedForComparison={selected}
-                        isComparisonDisabled={
-                          !eligible ||
-                          maximumComparisonCandidates < 2 ||
-                          (limitReached && !selected)
-                        }
                         isOpeningResume={openingResumeId === applicationId}
-                        onToggleComparison={handleToggleComparison}
                         onViewResume={handleViewResume}
                       />
                     );
@@ -791,8 +619,7 @@ const CompanyJobApplicationsPage = () => {
               onNextPage={() => setPage((currentPage) => currentPage + 1)}
             />
           </CardBody>
-        </Card>
-      )}
+      </Card>
     </div>
   );
 };

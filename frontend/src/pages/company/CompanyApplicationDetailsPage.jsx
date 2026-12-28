@@ -23,9 +23,6 @@ import {
 } from "../../features/applications/applicationsThunks";
 import { selectManagedApplicationDetails } from "../../features/applications/applicationsSlice";
 
-import CompanyApplicationInterviewKitCard from "../../components/ai/CompanyApplicationInterviewKitCard";
-import CompanyApplicationResumeReviewCard from "../../components/ai/CompanyApplicationResumeReviewCard";
-
 import ApplicationStatusBadge from "../../components/application/ApplicationStatusBadge";
 import MatchBreakdownCard from "../../components/application/MatchBreakdownCard";
 import SkillMatchList from "../../components/application/SkillMatchList";
@@ -763,8 +760,6 @@ const CompanyApplicationDetailsPage = () => {
 
   const [openingResume, setOpeningResume] = useState(false);
 
-  const [activeAiPanel, setActiveAiPanel] = useState(null);
-
   useEffect(() => {
     dispatch(fetchManagedApplicationDetails({ jobId, applicationId }));
   }, [dispatch, jobId, applicationId, refreshKey]);
@@ -774,7 +769,6 @@ const CompanyApplicationDetailsPage = () => {
 
     const nextStatuses = details.allowedNextStatuses ?? [];
     setSelectedNextStatus(nextStatuses[0] || "");
-    setActiveAiPanel(null);
   }, [details]);
 
   const application = details?.application;
@@ -909,39 +903,7 @@ const CompanyApplicationDetailsPage = () => {
         onViewResume={handleViewResume}
       />
 
-      <section className="grid min-w-0 gap-5 lg:grid-cols-2 lg:items-stretch">
-        <CompanyApplicationResumeReviewCard
-          key={`resume-review-${applicationId}`}
-          applicationId={applicationId}
-          availability={details?.aiResumeReview}
-          isResultVisible={activeAiPanel === "resume-review"}
-          resultsContainerId="company-application-ai-results"
-          onResultVisibilityChange={(isVisible) =>
-            setActiveAiPanel(isVisible ? "resume-review" : null)
-          }
-        />
-
-        <CompanyApplicationInterviewKitCard
-          key={`interview-kit-${applicationId}`}
-          applicationId={applicationId}
-          availability={details?.aiInterviewKit}
-          isResultVisible={activeAiPanel === "interview-kit"}
-          resultsContainerId="company-application-ai-results"
-          onResultVisibilityChange={(isVisible) =>
-            setActiveAiPanel(isVisible ? "interview-kit" : null)
-          }
-        />
-      </section>
-
-      <div
-        id="company-application-ai-results"
-        aria-live="polite"
-        className={activeAiPanel ? "min-w-0" : "hidden"}
-      />
-
-      {!activeAiPanel && (
-        <section className="grid min-w-0 gap-5 sm:items-stretch xl:grid-cols-12 ">
-          <ApplicationStageCard
+      <section className="grid min-w-0 gap-5 sm:items-stretch xl:grid-cols-12 ">          <ApplicationStageCard
             application={application}
             allowedNextStatuses={allowedNextStatuses}
             selectedNextStatus={selectedNextStatus}
@@ -962,8 +924,7 @@ const CompanyApplicationDetailsPage = () => {
           <MatchInsightsCard match={match} />
 
           <ApplicationSubmissionCard application={application} />
-        </section>
-      )}
+      </section>
     </div>
   );
 };
