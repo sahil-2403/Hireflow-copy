@@ -49,8 +49,6 @@ import useAuth from "../../hooks/useAuth";
 
 import getApiError from "../../utils/getApiError";
 import getRoleDisplayName from "../../utils/getRoleDisplayName";
-import isCompanyOwnerProfileMissingError from "../../utils/isCompanyOwnerProfileMissingError";
-import isCompanyProfileMissingError from "../../utils/isCompanyProfileMissingError";
 import notify from "../../utils/notify";
 
 const getDefaultValues = (profile = null, user = null) => {
