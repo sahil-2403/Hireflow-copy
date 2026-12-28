@@ -551,15 +551,6 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
     };
   })();
 
-  const features = [
-    {
-      icon: FileText,
-      title: "AI Resume Insights",
-      description:
-        "Review resume strengths, missing keywords, ATS concerns, and practical improvements.",
-    },
-  ];
-
   return (
     <AiCard>
       <div className="grid min-w-0 items-center gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:gap-6">
@@ -574,34 +565,6 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
             Review your resume analysis, identify areas to improve, and decide
             which suggestions are useful for your job search.
           </p>
-
-        </div>
-
-        <div className="grid gap-3">
-          {features.map((feature) => {
-            const FeatureIcon = feature.icon;
-
-            return (
-              <article
-                key={feature.title}
-                className="flex min-w-0 items-start gap-3 rounded-xl border border-white/90 bg-white/70 p-3 backdrop-blur"
-              >
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700">
-                  <FeatureIcon className="h-4 w-4" aria-hidden="true" />
-                </div>
-
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold leading-5 text-slate-950">
-                    {feature.title}
-                  </h3>
-
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    {feature.description}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
         </div>
 
         <div className="flex justify-start lg:justify-end">
