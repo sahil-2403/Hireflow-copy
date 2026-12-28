@@ -16,6 +16,7 @@ import {
 import getApiError from "../../utils/getApiError";
 import notify from "../../utils/notify";
 
+import Button from "../ui/Button";
 import SectionError from "../ui/SectionError";
 
 import { ResumeInsightsResult } from "./ResumeInsightsResult";
