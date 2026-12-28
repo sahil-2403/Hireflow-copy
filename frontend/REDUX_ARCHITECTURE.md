@@ -19,7 +19,7 @@ Shared hooks are exported from `src/app/hooks.js`:
 | `jobs` | Homepage latest jobs, public/recommended listings, job details, job-match data, and company-managed jobs |
 | `applications` | Candidate applications, application submission, company application groups, applicant pipelines, and application details |
 | `candidates` | Candidate profile data and profile updates |
-| `companies` | Company profile, company member profile, and company-logo operations |
+| `companies` | Company profile, company-admin profile, and company-logo operations |
 | `analytics` | Company overview summary displayed on the company dashboard |
 | `ai` | Candidate resume-insights requests and company job-post-assistant suggestions |
 
