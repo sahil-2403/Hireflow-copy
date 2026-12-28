@@ -4,12 +4,12 @@ import { LogOut, Menu } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
 
+import { NavbarBrand } from "./PublicNavbarParts";
 import {
-  NavbarBrand,
   getDashboardNavLinksByRole,
   getDisplayName,
   getPublicNavLinks,
-} from "./PublicNavbarParts";
+} from "../../utils/publicNavbar.utils";
 
 import useAuth from "../../hooks/useAuth";
 import useLogout from "../../hooks/useLogout";
