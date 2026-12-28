@@ -71,25 +71,25 @@ const AuthSidePanel = ({ variant = "login" }) => {
   const content = CONTENT_BY_VARIANT[variant] || CONTENT_BY_VARIANT.login;
 
   return (
-    <div className="flex h-full min-h-60 flex-col justify-center">
-      <div className="max-w-xl">
+    <div className="flex h-full min-h-60 w-full flex-col justify-center">
+      <div className="mx-auto w-full max-w-lg">
         <p className="inline-flex items-center rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-xs font-medium text-blue-700 shadow-sm backdrop-blur">
           {content.badge}
         </p>
 
-        <h1 className="mt-5 max-w-lg text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+        <h1 className="mt-5 max-w-lg text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-[2.65rem]">
           {content.title}
         </h1>
 
-        <p className="mt-4 max-w-lg text-sm leading-6 text-slate-600 sm:text-base">
+        <p className="mt-4 max-w-md text-sm leading-6 text-slate-600 sm:text-base">
           {content.description}
         </p>
 
-        <div className="mt-8 grid max-w-md gap-3 sm:grid-cols-2">
+        <div className="mt-7 grid max-w-md gap-2.5">
           {content.features.map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="flex min-w-0 items-center gap-3 rounded-xl border border-white/80 bg-white/65 px-3 py-3 shadow-sm backdrop-blur"
+              className="flex min-w-0 items-center gap-3 rounded-xl border border-white/80 bg-white/65 px-3 py-2.5 shadow-sm backdrop-blur"
             >
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700">
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -101,7 +101,7 @@ const AuthSidePanel = ({ variant = "login" }) => {
           ))}
         </div>
 
-        <div className="mt-10 flex items-center gap-3 text-sm font-semibold text-slate-700">
+        <div className="mt-8 flex items-center gap-3 border-t border-slate-200/70 pt-5 text-sm font-semibold text-slate-700">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">
             H
           </span>
