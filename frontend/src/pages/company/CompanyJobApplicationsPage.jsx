@@ -70,13 +70,6 @@ const SORT_OPTIONS = [
   },
 ];
 
-const getCandidateName = (candidate) => {
-  return (
-    [candidate?.firstName, candidate?.lastName].filter(Boolean).join(" ") ||
-    "Candidate unavailable"
-  );
-};
-
 const getActiveFilterChips = ({ search, selectedStatus, sortValue }) => {
   const chips = [];
 

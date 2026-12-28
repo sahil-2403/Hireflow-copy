@@ -903,7 +903,8 @@ const CompanyApplicationDetailsPage = () => {
         onViewResume={handleViewResume}
       />
 
-      <section className="grid min-w-0 gap-5 sm:items-stretch xl:grid-cols-12 ">          <ApplicationStageCard
+      <section className="grid min-w-0 gap-5 sm:items-stretch xl:grid-cols-12 ">
+          <ApplicationStageCard
             application={application}
             allowedNextStatuses={allowedNextStatuses}
             selectedNextStatus={selectedNextStatus}
