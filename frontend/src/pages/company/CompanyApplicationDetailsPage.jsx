@@ -764,13 +764,6 @@ const CompanyApplicationDetailsPage = () => {
     dispatch(fetchManagedApplicationDetails({ jobId, applicationId }));
   }, [dispatch, jobId, applicationId, refreshKey]);
 
-  useEffect(() => {
-    if (!details) return;
-
-    const nextStatuses = details.allowedNextStatuses ?? [];
-    setSelectedNextStatus(nextStatuses[0] || "");
-  }, [details]);
-
   const application = details?.application;
 
   const candidate = details?.candidate;
@@ -781,20 +774,23 @@ const CompanyApplicationDetailsPage = () => {
   const match = details?.match;
 
   const allowedNextStatuses = details?.allowedNextStatuses ?? [];
+  const effectiveSelectedNextStatus = allowedNextStatuses.includes(selectedNextStatus)
+    ? selectedNextStatus
+    : allowedNextStatuses[0] || "";
 
   const candidateName = details
     ? getCandidateName(candidate, candidateUser)
     : "Candidate";
 
   const handleStatusUpdate = async () => {
-    if (!selectedNextStatus || updatingStatus) {
+    if (!effectiveSelectedNextStatus || updatingStatus) {
       return;
     }
 
     const confirmed = window.confirm(
       `Move this application from ${getApplicationStatusLabel(
         application?.status,
-      )} to ${getApplicationStatusLabel(selectedNextStatus)}?`,
+      )} to ${getApplicationStatusLabel(effectiveSelectedNextStatus)}?`,
     );
 
     if (!confirmed) {
@@ -802,12 +798,12 @@ const CompanyApplicationDetailsPage = () => {
     }
 
     try {
-      setUpdatingStatus(selectedNextStatus);
+      setUpdatingStatus(effectiveSelectedNextStatus);
 
       const result = await dispatch(
         changeManagedApplicationStatus({
           applicationId,
-          status: selectedNextStatus,
+          status: effectiveSelectedNextStatus,
         }),
       ).unwrap();
 
@@ -907,7 +903,7 @@ const CompanyApplicationDetailsPage = () => {
           <ApplicationStageCard
             application={application}
             allowedNextStatuses={allowedNextStatuses}
-            selectedNextStatus={selectedNextStatus}
+            selectedNextStatus={effectiveSelectedNextStatus}
             updatingStatus={updatingStatus}
             onNextStatusChange={setSelectedNextStatus}
             onUpdateStatus={handleStatusUpdate}
