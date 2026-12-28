@@ -37,21 +37,21 @@ describe("AI usage service", () => {
 
     const usage = await consumeAiUsage({
       userId,
-      featureKey: AI_FEATURE_KEYS.JOB_RESUME_FIT,
+      featureKey: AI_FEATURE_KEYS.JOB_POST_SUGGESTION,
     });
 
     expect(usage).toEqual(
       expect.objectContaining({
-        featureKey: AI_FEATURE_KEYS.JOB_RESUME_FIT,
-        limit: 3,
+        featureKey: AI_FEATURE_KEYS.JOB_POST_SUGGESTION,
+        limit: 5,
         used: 1,
-        remaining: 2,
+        remaining: 4,
       }),
     );
 
     const savedUsage = await AiUsage.findOne({
       userId,
-      featureKey: AI_FEATURE_KEYS.JOB_RESUME_FIT,
+      featureKey: AI_FEATURE_KEYS.JOB_POST_SUGGESTION,
       dateKey: getUtcDateKey(),
     });
 
@@ -89,7 +89,7 @@ describe("AI usage service", () => {
 
     const jobFitUsage = await consumeAiUsage({
       userId,
-      featureKey: AI_FEATURE_KEYS.JOB_RESUME_FIT,
+      featureKey: AI_FEATURE_KEYS.JOB_POST_SUGGESTION,
     });
 
     expect(jobFitUsage.used).toBe(1);
