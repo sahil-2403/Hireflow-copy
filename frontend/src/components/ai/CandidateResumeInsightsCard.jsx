@@ -510,7 +510,7 @@ const CandidateResumeInsightsCard = ({ hasResume, resumeUrl }) => {
     return () => {
       shouldIgnore = true;
     };
-  }, [resumeUrl, loadAttempt]);
+  }, [dispatch, resumeUrl, loadAttempt]);
 
   const handleRetry = () => {
     setLoadAttempt((currentAttempt) => currentAttempt + 1);
