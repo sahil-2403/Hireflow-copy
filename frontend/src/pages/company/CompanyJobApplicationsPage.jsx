@@ -449,7 +449,7 @@ const CompanyJobApplicationsPage = () => {
       <PipelineSummary summary={summary} />
 
       <Card>
-          <CardBody className="p-0">
+        <CardBody className="p-0">
             <header className="border-b border-slate-100 p-4 sm:p-5">
               <form
                 onSubmit={handleSearchSubmit}
@@ -604,14 +604,14 @@ const CompanyJobApplicationsPage = () => {
               </>
             )}
 
-            <ApplicantPagination
-              pagination={pagination}
-              onPreviousPage={() =>
-                setPage((currentPage) => Math.max(currentPage - 1, 1))
-              }
-              onNextPage={() => setPage((currentPage) => currentPage + 1)}
-            />
-          </CardBody>
+          <ApplicantPagination
+            pagination={pagination}
+            onPreviousPage={() =>
+              setPage((currentPage) => Math.max(currentPage - 1, 1))
+            }
+            onNextPage={() => setPage((currentPage) => currentPage + 1)}
+          />
+        </CardBody>
       </Card>
     </div>
   );
