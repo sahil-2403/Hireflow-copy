@@ -231,6 +231,27 @@ For each phase:
 
 Do not begin a later phase by assuming an earlier phase is complete. Track progress explicitly in the implementation updates.
 
+## Implementation progress
+
+### Phase 1 — Primary UI simplification (in progress)
+
+Completed in `main`:
+- Removed the owner-facing recruiter-management page, route, navigation link, page skeleton, form schema, recruiter-specific Redux state/thunks, and frontend recruiter API methods.
+- Preserved the `RECRUITER` role and its existing access to company dashboard, jobs, profile, and application workflows. Backend recruiter endpoints and authorization behavior were not changed.
+- Simplified the company dashboard to the company workspace, four useful hiring metrics, and recent applications. Removed the dashboard's hiring-funnel, top-jobs, top-applicants panels and their frontend requests/state while retaining the company-overview request and request-ID protection.
+- Simplified the homepage from 865 to 398 lines while preserving keyword/location search, popular job filters, latest jobs, and candidate/company registration entry points.
+
+Still pending before Phase 1 is marked complete:
+- Finish the global reference audit for now-unreferenced dashboard and homepage presentation components before deleting them.
+- Review README and screenshot/documentation references for outdated descriptions.
+- Complete a final affected-file review.
+
+Verification so far:
+- Confirmed on GitHub that the recruiter route, navigation link, page files, recruiter Redux references, and recruiter API methods are removed from the active frontend code.
+- Confirmed the recruiter role remains in role-based routing.
+- Confirmed the homepage and dashboard imports have no obvious unused imports in the inspected files.
+- No build or lint command has been run. No tests have been added or run, in accordance with the project instructions.
+
 ## 11. Definition of done
 
 The simplification is complete when:
