@@ -123,26 +123,27 @@ const AuthPageShell = ({
       <div
         className={[
           "relative mx-auto grid",
-          "w-full max-w-350",
+          "w-full max-w-7xl",
           "min-w-0",
 
           "lg:min-h-[calc(100dvh-4rem)]",
-          "lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.85fr)]",
+          "lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]",
+          "lg:items-center lg:gap-10",
         ].join(" ")}
       >
         <div
           className={[
-            "relative min-w-0",
-            "min-h-55",
+            "relative flex min-w-0",
+            "min-h-55 flex-col justify-center",
             "px-4 pb-4 pt-6",
 
             "sm:min-60",
             "sm:px-6 sm:pt-8",
 
             "lg:min-h-[calc(100dvh-4rem)]",
-            "lg:px-10 lg:py-9",
+            "lg:px-8 lg:py-10",
 
-            "xl:px-14 xl:py-10",
+            "xl:px-10 xl:py-12",
           ].join(" ")}
         >
           {scene}
@@ -151,14 +152,13 @@ const AuthPageShell = ({
         <div
           className={[
             "relative flex min-w-0",
-            "items-start justify-center",
-            "px-4 pb-8",
+            "items-center justify-center",
+            "px-4 pb-8 pt-4",
 
             "sm:px-6",
 
             "lg:px-8",
-            "lg:pb-8",
-            "lg:pt-8",
+            "lg:py-10",
 
             "xl:px-10",
           ].join(" ")}
