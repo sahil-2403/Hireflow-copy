@@ -5,9 +5,6 @@ import {
   deleteCompanyLogo,
   getMyCompany,
   updateCompanyProfile,
-  listRecruiters,
-  createRecruiter,
-  updateRecruiterStatus,
 } from "../../api/company.api";
 import {
   getMyCompanyMemberProfile,
@@ -40,44 +37,6 @@ export const saveMyCompanyProfile = createAsyncThunk(
   async (companyData, { rejectWithValue }) => {
     try {
       return await updateCompanyProfile(companyData);
-    } catch (error) {
-      return rejectWithValue(getErrorPayload(error));
-    }
-  },
-);
-
-export const fetchCompanyRecruiters = createAsyncThunk(
-  "companies/fetchRecruiters",
-  async (_, { rejectWithValue }) => {
-    try {
-      const result = await listRecruiters();
-      return result.data;
-    } catch (error) {
-      return rejectWithValue(getErrorPayload(error));
-    }
-  },
-);
-
-export const createCompanyRecruiter = createAsyncThunk(
-  "companies/createRecruiter",
-  async (recruiterData, { rejectWithValue }) => {
-    try {
-      return await createRecruiter(recruiterData);
-    } catch (error) {
-      return rejectWithValue(getErrorPayload(error));
-    }
-  },
-);
-
-export const changeCompanyRecruiterStatus = createAsyncThunk(
-  "companies/changeRecruiterStatus",
-  async ({ recruiterId, isActive }, { rejectWithValue }) => {
-    try {
-      return {
-        recruiterId,
-        isActive,
-        result: await updateRecruiterStatus(recruiterId, isActive),
-      };
     } catch (error) {
       return rejectWithValue(getErrorPayload(error));
     }

@@ -14,7 +14,6 @@ import {
   Search,
   UserPlus,
   UserRound,
-  Users,
   X,
 } from "lucide-react";
 
@@ -110,11 +109,6 @@ const getDashboardNavLinksByRole = (role) => {
         label: "Company",
         path: "/company/profile",
         icon: Building2,
-      },
-      {
-        label: "Recruiters",
-        path: "/company/recruiters",
-        icon: Users,
       },
     ];
   }

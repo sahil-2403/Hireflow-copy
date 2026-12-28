@@ -4,10 +4,7 @@ import isCompanyOwnerProfileMissingError from "../../utils/isCompanyOwnerProfile
 import isCompanyProfileMissingError from "../../utils/isCompanyProfileMissingError";
 
 import {
-  changeCompanyRecruiterStatus,
   createMyCompanyProfile,
-  createCompanyRecruiter,
-  fetchCompanyRecruiters,
   fetchMyCompany,
   removeMyCompanyLogo,
   fetchMyCompanyMemberProfile,
@@ -24,7 +21,6 @@ const createRequestState = (data = null) => ({
 
 const initialState = {
   profile: createRequestState(),
-  recruiters: createRequestState([]),
   memberProfile: createRequestState(),
 };
 
@@ -66,8 +62,6 @@ const companiesSlice = createSlice({
           state[section].currentRequestId = null;
         });
     };
-
-    addRequestCases(fetchCompanyRecruiters, "recruiters");
 
     builder
       .addCase(fetchMyCompany.pending, (state, action) => {
@@ -129,18 +123,6 @@ const companiesSlice = createSlice({
         state.profile.data = action.payload.data;
         state.profile.status = "success";
         state.profile.error = null;
-      })
-      .addCase(createCompanyRecruiter.fulfilled, (state, action) => {
-        if (Array.isArray(state.recruiters.data) && action.payload?.data) {
-          state.recruiters.data = [...state.recruiters.data, action.payload.data];
-        }
-      })
-      .addCase(changeCompanyRecruiterStatus.fulfilled, (state, action) => {
-        const recruiterId = action.payload.recruiterId;
-        const recruiter = state.recruiters.data?.find((item) =>
-          [item._id, item.id, item.userId?._id, item.userId?.id].includes(recruiterId),
-        );
-        if (recruiter) recruiter.isActive = action.payload.isActive;
       });
   },
 });
@@ -149,7 +131,6 @@ export const { setMyCompanyProfile, setMyCompanyMemberProfile } =
   companiesSlice.actions;
 
 export const selectMyCompanyProfile = (state) => state.companies.profile;
-export const selectCompanyRecruiters = (state) => state.companies.recruiters;
 export const selectMyCompanyMemberProfile = (state) => state.companies.memberProfile;
 
 export default companiesSlice.reducer;
