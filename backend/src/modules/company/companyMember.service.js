@@ -21,12 +21,10 @@ const buildCompanyMemberProfileResponse = ({ user, company, member }) => ({
   },
   member: {
     id: member._id,
-    memberRole: ROLES.OWNER,
     firstName: member.firstName,
     lastName: member.lastName,
     phone: member.phone ?? null,
     jobTitle: member.jobTitle,
-    isActive: true,
   },
 });
 
