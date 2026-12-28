@@ -377,169 +377,16 @@ const router = express.Router();
  *           type: string
  *           example: MERN Stack Developer
  *
- *     JobResumeFit:
- *       type: object
- *       required:
- *         - id
- *         - jobId
- *         - resumeAnalysisId
- *         - enhancedMatchScore
- *         - matchLabel
- *         - matchBasis
- *         - profileScore
- *         - resumeBoost
- *         - confidenceScore
- *         - confidenceLevel
- *         - matchedSkills
- *         - missingSkills
- *         - resumeEvidence
- *         - summary
- *         - matchedRequirements
- *         - missingRequirements
- *         - resumeImprovements
- *         - profileImprovements
- *         - beforeApplyingChecklist
- *         - provider
- *         - model
- *         - generatedAt
- *         - createdAt
- *         - updatedAt
- *       properties:
- *         id:
- *           $ref: "#/components/schemas/ObjectId"
- *         jobId:
- *           $ref: "#/components/schemas/ObjectId"
- *         resumeAnalysisId:
- *           $ref: "#/components/schemas/ObjectId"
- *         enhancedMatchScore:
- *           type: number
- *           minimum: 0
- *           maximum: 100
- *           example: 84
- *         matchLabel:
- *           type: string
- *           example: Strong match
- *         matchBasis:
- *           $ref: "#/components/schemas/RecommendationMatchBasis"
- *         profileScore:
- *           type: number
- *           minimum: 0
- *           maximum: 100
- *           example: 76
- *         resumeBoost:
- *           type: number
- *           minimum: 0
- *           example: 8
- *         confidenceScore:
- *           type: number
- *           minimum: 0
- *           maximum: 100
- *           example: 88
- *         confidenceLevel:
- *           type: string
- *           example: high
- *         matchedSkills:
- *           type: array
- *           items:
- *             type: string
- *         missingSkills:
- *           type: array
- *           items:
- *             type: string
- *         resumeEvidence:
- *           type: array
- *           items:
- *             type: string
- *         summary:
- *           type: string
- *           example: Your resume demonstrates strong alignment with this role.
- *         matchedRequirements:
- *           type: array
- *           items:
- *             type: string
- *         missingRequirements:
- *           type: array
- *           items:
- *             type: string
- *         resumeImprovements:
- *           type: array
- *           items:
- *             type: string
- *         profileImprovements:
- *           type: array
- *           items:
- *             type: string
- *         beforeApplyingChecklist:
- *           type: array
- *           items:
- *             type: string
- *         provider:
- *           type: string
- *           nullable: true
- *           example: gemini
- *         model:
- *           type: string
- *           nullable: true
- *         generatedAt:
- *           type: string
- *           format: date-time
- *         createdAt:
- *           type: string
- *           format: date-time
- *         updatedAt:
- *           type: string
- *           format: date-time
- *
- *     AiResumeFitEligibility:
- *       type: object
- *       required:
- *         - hasCandidateProfile
- *         - hasResume
- *         - hasResumeInsights
- *         - canGenerate
- *         - blockReason
- *         - fit
- *         - usage
- *       properties:
- *         hasCandidateProfile:
- *           type: boolean
- *           example: true
- *         hasResume:
- *           type: boolean
- *           example: true
- *         hasResumeInsights:
- *           type: boolean
- *           example: true
- *         canGenerate:
- *           type: boolean
- *           example: true
- *         blockReason:
- *           type: string
- *           enum:
- *             - missing_resume
- *             - missing_resume_insights
- *             - daily_limit
- *           nullable: true
- *           example: null
- *         fit:
- *           $ref: "#/components/schemas/JobResumeFit"
- *           nullable: true
- *         usage:
- *           $ref: "#/components/schemas/AiUsageState"
- *
  *     RecommendedJobMatchResult:
  *       type: object
  *       required:
  *         - job
  *         - match
- *         - aiResumeFit
  *       properties:
  *         job:
  *           $ref: "#/components/schemas/RecommendationJobIdentity"
  *         match:
  *           $ref: "#/components/schemas/DetailedRecommendationMatch"
- *         aiResumeFit:
- *           $ref: "#/components/schemas/AiResumeFitEligibility"
  */
 
 /**
@@ -733,9 +580,6 @@ router.get(
  *       skills, confidence information, explanations, warnings, and
  *       resume-derived evidence when current resume insights exist.
  *
- *       The `aiResumeFit` object explains whether a deeper AI Resume Fit
- *       can be generated. A valid cached fit is returned even when the
- *       candidate has exhausted the current daily usage limit.
  *     security:
  *       - cookieAuth: []
  *     parameters:
@@ -816,20 +660,6 @@ router.get(
  *                   resumeEvidence:
  *                     - Resume analysis supports three matched skills.
  *                   resumeAnalysisId: 507f1f77bcf86cd799439050
- *                 aiResumeFit:
- *                   hasCandidateProfile: true
- *                   hasResume: true
- *                   hasResumeInsights: true
- *                   canGenerate: true
- *                   blockReason: null
- *                   fit: null
- *                   usage:
- *                     featureKey: job_resume_fit
- *                     limit: 5
- *                     used: 1
- *                     remaining: 4
- *                     dateKey: "2026-08-01"
- *                     resetAt: "2026-08-02T00:00:00.000Z"
  *       "400":
  *         $ref: "#/components/responses/BadRequest"
  *       "401":
