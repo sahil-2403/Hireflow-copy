@@ -9,7 +9,7 @@ import { confirmEmailVerification } from "../../features/auth/authThunks";
 
 import AuthPageShell from "../../components/auth/AuthPageShell";
 import AuthResultState from "../../components/auth/AuthResultState";
-import AuthSupportVisualPanel from "../../components/auth/AuthSupportVisualPanel";
+import AuthSidePanel from "../../components/auth/AuthSidePanel";
 
 import Button from "../../components/ui/Button";
 
@@ -98,7 +98,7 @@ const VerifyEmailPage = () => {
   return (
     <AuthPageShell
       variant="verification"
-      scene={<AuthSupportVisualPanel variant="verification" />}
+      scene={<AuthSidePanel variant="verification" />}
       formClassName="max-w-md"
     >
       {status === "verifying" ? (

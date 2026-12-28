@@ -12,7 +12,7 @@ import { useAppDispatch } from "../../app/hooks";
 import { loginUser, loginWithGoogle } from "../../features/auth/authThunks";
 
 import AuthPageShell from "../../components/auth/AuthPageShell";
-import AuthVisualPanel from "../../components/auth/AuthVisualPanel";
+import AuthSidePanel from "../../components/auth/AuthSidePanel";
 import GoogleAuthButton from "../../components/auth/GoogleAuthButton";
 
 import PasswordField from "../../components/common/PasswordField";
@@ -123,7 +123,7 @@ const LoginPage = () => {
   return (
     <AuthPageShell
       variant="login"
-      scene={<AuthVisualPanel variant="login" />}
+      scene={<AuthSidePanel variant="login" />}
       formClassName="max-w-md"
     >
       <header>
