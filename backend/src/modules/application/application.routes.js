@@ -125,7 +125,7 @@ const router = express.Router();
  *           enum:
  *             - candidate
  *             - owner
- * *           example: owner
+ *           example: owner
  *         profilePhotoUrl:
  *           type: string
  *           format: uri
