@@ -37,7 +37,7 @@ export const updateCompanySchema = createCompanySchema
     message: "At least one company field must be provided",
   });
 
-export const createRecruiterSchema = z.object({
+ z.object({
   email: z
     .string()
     .trim()

@@ -33,34 +33,6 @@ const getMyCompany = asyncHandler(async (req, res) => {
     );
 });
 
-const createRecruiter = asyncHandler(async (req, res) => {
-  const result = await companyService.createRecruiter(req.user.id, req.body);
-
-  return res
-    .status(201)
-    .json(new ApiResponse(201, result.message, result.recruiter));
-});
-
-const listRecruiters = asyncHandler(async (req, res) => {
-  const recruiters = await companyService.listRecruiters(req.user.id);
-
-  return res
-    .status(200)
-    .json(new ApiResponse(200, "Recruiters fetched successfully", recruiters));
-});
-
-const updateRecruiterStatus = asyncHandler(async (req, res) => {
-  const result = await companyService.updateRecruiterStatus(
-    req.user.id,
-    req.params.recruiterId,
-    req.body.isActive,
-  );
-
-  return res
-    .status(200)
-    .json(new ApiResponse(200, result.message, result.recruiter));
-});
-
 const uploadCompanyLogo = asyncHandler(async (req, res) => {
   const result = await companyService.uploadCompanyLogo(req.user.id, req.file);
 
@@ -81,9 +53,6 @@ export {
   createCompany,
   updateCompany,
   getMyCompany,
-  createRecruiter,
-  listRecruiters,
-  updateRecruiterStatus,
   uploadCompanyLogo,
   deleteCompanyLogo,
 };

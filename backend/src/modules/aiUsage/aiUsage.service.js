@@ -78,20 +78,6 @@ const getAiUsageState = async ({ userId, featureKey, date = new Date() }) => {
   });
 };
 
-const assertAiUsageAvailable = async ({ userId, featureKey, date }) => {
-  const usageState = await getAiUsageState({
-    userId,
-    featureKey,
-    date,
-  });
-
-  if (usageState.remaining <= 0) {
-    throw new ApiError(429, AI_LIMIT_REACHED_MESSAGE);
-  }
-
-  return usageState;
-};
-
 const consumeAiUsage = async ({
   userId,
   companyId = null,
@@ -148,6 +134,5 @@ const consumeAiUsage = async ({
 export {
   getUtcDateKey,
   getAiUsageState,
-  assertAiUsageAvailable,
   consumeAiUsage,
 };
