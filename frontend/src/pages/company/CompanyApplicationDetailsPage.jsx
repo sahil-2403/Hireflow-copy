@@ -13,13 +13,15 @@ import {
 import { selectManagedApplicationDetails } from "../../features/applications/applicationsSlice";
 
 import {
-  ApplicationStageCard,
-  ApplicationSubmissionCard,
   CandidateProfileCard,
-  getCandidateName,
   JobBeingReviewedCard,
   MinimalCandidateHeader,
-} from "../../components/company/CompanyApplicationOverviewCards";
+} from "../../components/company/CompanyApplicationProfileCards";
+import {
+  ApplicationStageCard,
+  ApplicationSubmissionCard,
+} from "../../components/company/CompanyApplicationStageCards";
+import { getCandidateName } from "../../components/company/CompanyApplicationDetailsShared";
 import {
   ApplicationMatchCard,
   MatchInsightsCard,
