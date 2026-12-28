@@ -93,10 +93,6 @@ const CompanyProfilePage = lazy(
   () => import("./pages/company/CompanyProfilePage"),
 );
 
-const CompanyRecruitersPage = lazy(
-  () => import("./pages/company/CompanyRecruitersPage"),
-);
-
 /*
  * Shared pages
  */
@@ -166,7 +162,7 @@ const App = () => {
 
             <Route
               element={
-                <RoleRoute allowedRoles={[ROLES.OWNER, ROLES.RECRUITER]} />
+                <RoleRoute allowedRoles={[ROLES.OWNER]} />
               }
             >
               <Route
@@ -212,10 +208,6 @@ const App = () => {
                   element={<CompanyProfilePage />}
                 />
 
-                <Route
-                  path="/company/recruiters"
-                  element={<CompanyRecruitersPage />}
-                />
               </Route>
             </Route>
           </Route>

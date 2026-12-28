@@ -21,7 +21,6 @@ import {
 
 import {
   createCompanyForOwner,
-  createRecruiterProfile,
   createOpenJob,
 } from "../helpers/business.helpers.js";
 
@@ -69,39 +68,6 @@ const setupOwnerWithCompany = async (suffix = "default") => {
   };
 };
 
-const setupRecruiterWithCompany = async (suffix = "default") => {
-  const { owner, company } = await setupOwnerWithCompany(`ro_${suffix}`);
-
-  const recruiterData = {
-    username: `job_recruiter_${suffix}`,
-    email: `job.recruiter.${suffix}@example.com`,
-    password: "Password123",
-    role: ROLES.RECRUITER,
-  };
-
-  const recruiterUser = await createVerifiedUser(recruiterData);
-
-  const recruiterProfile = await createRecruiterProfile({
-    userId: recruiterUser._id,
-    companyId: company._id,
-    createdBy: owner._id,
-  });
-
-  const session = await loginUser({
-    email: recruiterData.email,
-    password: recruiterData.password,
-  });
-
-  return {
-    owner,
-    company,
-    recruiterData,
-    recruiterUser,
-    recruiterProfile,
-    session,
-  };
-};
-
 describe("Job management API", () => {
   test("company admin creates a job for their company", async () => {
     const { owner, company, session } = await setupOwnerWithCompany("create");
@@ -132,30 +98,6 @@ describe("Job management API", () => {
     expect(job.createdBy.toString()).toBe(owner._id.toString());
   });
 
-  test("active recruiter creates a job for the assigned company", async () => {
-    const { company, recruiterUser, session } =
-      await setupRecruiterWithCompany("create");
-
-    const response = await postWithCsrf(
-      session.agent,
-      "/api/v1/jobs",
-      buildJobData({
-        title: "React Developer Intern",
-      }),
-      201,
-    );
-
-    expect(response.body.success).toBe(true);
-
-    expect(response.body.data).toEqual(
-      expect.objectContaining({
-        title: "React Developer Intern",
-        companyId: company._id.toString(),
-        createdBy: recruiterUser._id.toString(),
-        status: JOB_STATUS.OPEN,
-      }),
-    );
-  });
 
   test("candidate cannot create a job", async () => {
     const candidateData = {

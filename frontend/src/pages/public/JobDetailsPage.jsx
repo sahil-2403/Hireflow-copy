@@ -27,8 +27,6 @@ import { submitJobApplication } from "../../features/applications/applicationsTh
 import { clearJobMatch } from "../../features/jobs/jobsSlice";
 import { selectJobDetail, selectJobMatch } from "../../features/jobs/jobsSelectors";
 
-import CandidateJobResumeFitCard from "../../components/ai/CandidateJobResumeFitCard";
-
 import CompanyLogo from "../../components/common/CompanyLogo";
 
 import CandidateJobMatchCard from "../../components/jobs/CandidateJobMatchCard";
@@ -353,7 +351,7 @@ const JobDetailsPage = () => {
   const canApply = isAuthenticated && user?.role === ROLES.CANDIDATE;
 
   const isCompanyUser =
-    user?.role === ROLES.OWNER || user?.role === ROLES.RECRUITER;
+    user?.role === ROLES.OWNER;
 
   const matchState =
     storedMatchState.jobId === jobId
@@ -582,13 +580,6 @@ const JobDetailsPage = () => {
             }
           />
 
-          <CandidateJobResumeFitCard
-            key={`resume-fit-${jobId}`}
-            jobId={jobId}
-            availabilityStatus={matchState.status}
-            availability={matchState.data?.aiResumeFit || null}
-            availabilityError={matchState.errorMessage}
-          />
         </section>
       )}
     </div>

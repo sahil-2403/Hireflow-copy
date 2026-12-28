@@ -2,23 +2,13 @@ import { createSlice } from "@reduxjs/toolkit";
 
 import {
   fetchCandidateResumeInsights,
-  generateInterviewKit,
-  generateApplicationReview,
   generateCandidateInsights,
-  generateJobCandidateComparison,
   generateJobPostSuggestions,
-  generateJobResumeFit,
-  generateJobShortlist,
 } from "./aiThunks";
 
 const aiOperations = [
   fetchCandidateResumeInsights,
-  generateInterviewKit,
-  generateApplicationReview,
   generateCandidateInsights,
-  generateJobCandidateComparison,
-  generateJobResumeFit,
-  generateJobShortlist,
 ];
 
 const initialState = {

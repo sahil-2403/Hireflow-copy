@@ -1,25 +1,18 @@
 import Skeleton from "../ui/Skeleton";
 
-const MetricSkeleton = ({ compact = false }) => {
+const MetricSkeleton = () => {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <Skeleton className="h-4 w-24" />
 
-          <Skeleton
-            className={["mt-3", compact ? "h-6 w-14" : "h-8 w-20"].join(" ")}
-          />
+          <Skeleton className="mt-3 h-8 w-20" />
 
-          {!compact && <Skeleton className="mt-3 h-3 w-36 max-w-full" />}
+          <Skeleton className="mt-3 h-3 w-36 max-w-full" />
         </div>
 
-        <Skeleton
-          className={[
-            "shrink-0 rounded-xl",
-            compact ? "h-9 w-9" : "h-10 w-10",
-          ].join(" ")}
-        />
+        <Skeleton className="h-10 w-10 shrink-0 rounded-xl" />
       </div>
     </div>
   );
@@ -58,13 +51,6 @@ const CompanyMetricsSkeleton = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-        {Array.from({
-          length: 4,
-        }).map((_, index) => (
-          <MetricSkeleton key={`secondary-${index}`} compact />
-        ))}
-      </div>
     </div>
   );
 };

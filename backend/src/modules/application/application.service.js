@@ -7,7 +7,6 @@ import Job from "../job/job.model.js";
 import ApiError from "../../shared/errors/ApiError.js";
 
 import {
-  AI_FEATURE_KEYS,
   APPLICATION_STATUS,
   JOB_STATUS,
 } from "../../config/constants.js";
@@ -18,21 +17,6 @@ import {
   buildApplicationMatchResponse,
   createApplicationMatchSnapshot,
 } from "./applicationMatch.service.js";
-
-import { buildApplicationResumeSource } from "../resumeAnalysis/resumeAnalysis.service.js";
-
-import { buildJobMatchSignature } from "../../shared/services/matchScore.service.js";
-
-import {
-  formatApplicationInterviewKit,
-  formatApplicationResumeReview,
-} from "../ai/ai.service.js";
-
-import { getSuggestedShortlistAvailability } from "../ai/aiShortlist.service.js";
-
-import { getAiUsageState } from "../aiUsage/aiUsage.service.js";
-
-import { getCandidateComparisonAvailability } from "../ai/aiComparison.service.js";
 
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 10;
@@ -490,171 +474,6 @@ const buildManagedApplicationDetailResponse = (application) => {
   };
 };
 
-const buildAiResumeReviewEligibility = async ({ userId, application }) => {
-  const usage = await getAiUsageState({
-    userId,
-    featureKey: AI_FEATURE_KEYS.COMPANY_RESUME_REVIEW,
-  });
-
-  const hasResume = Boolean(application?.resumeUrl);
-
-  const hasJobData = Boolean(application?.jobId);
-
-  const hasCandidateData = Boolean(application?.candidateId);
-
-  const baseEligibility = {
-    hasResume,
-    hasJobData,
-    hasCandidateData,
-
-    canGenerate: false,
-    blockReason: null,
-
-    review: null,
-    usage,
-  };
-
-  /*
-   * Review the resume submitted with the
-   * application, not the candidate's latest
-   * profile resume.
-   */
-  if (!hasResume) {
-    return {
-      ...baseEligibility,
-      blockReason: "missing_resume",
-    };
-  }
-
-  if (!hasJobData || !hasCandidateData) {
-    return {
-      ...baseEligibility,
-      blockReason: "incomplete_application_data",
-    };
-  }
-
-  const resumeSource = buildApplicationResumeSource(application);
-
-  const job = application.jobId.toObject
-    ? application.jobId.toObject()
-    : application.jobId;
-
-  const jobSignature = buildJobMatchSignature(job);
-
-  const cachedReview = application.resumeReviewSnapshot;
-
-  const hasFreshCachedReview = Boolean(
-    cachedReview &&
-    cachedReview.jobSignature === jobSignature &&
-    cachedReview.resumeSignature === resumeSource.resumeSignature,
-  );
-
-  if (hasFreshCachedReview) {
-    return {
-      ...baseEligibility,
-
-      review: formatApplicationResumeReview(application),
-    };
-  }
-
-  if (usage.remaining <= 0) {
-    return {
-      ...baseEligibility,
-      blockReason: "daily_limit",
-    };
-  }
-
-  return {
-    ...baseEligibility,
-    canGenerate: true,
-  };
-};
-
-const buildAiInterviewKitEligibility = async ({ userId, application }) => {
-  const usage = await getAiUsageState({
-    userId,
-    featureKey: AI_FEATURE_KEYS.INTERVIEW_KIT,
-  });
-
-  const hasResume = Boolean(application?.resumeUrl);
-
-  const hasJobData = Boolean(application?.jobId);
-
-  const hasCandidateData = Boolean(application?.candidateId);
-
-  const baseEligibility = {
-    hasResume,
-    hasJobData,
-    hasCandidateData,
-
-    canGenerate: false,
-    blockReason: null,
-
-    interviewKit: null,
-    usage,
-  };
-
-  /*
-   * The Interview Kit is based on the
-   * resume submitted with this application.
-   */
-  if (!hasResume) {
-    return {
-      ...baseEligibility,
-      blockReason: "missing_resume",
-    };
-  }
-
-  if (!hasJobData || !hasCandidateData) {
-    return {
-      ...baseEligibility,
-
-      blockReason: "incomplete_application_data",
-    };
-  }
-
-  const resumeSource = buildApplicationResumeSource(application);
-
-  const job =
-    typeof application.jobId.toObject === "function"
-      ? application.jobId.toObject()
-      : application.jobId;
-
-  const jobSignature = buildJobMatchSignature(job);
-
-  const cachedKit = application.interviewKitSnapshot;
-
-  const hasFreshCachedKit = Boolean(
-    cachedKit &&
-    cachedKit.jobSignature === jobSignature &&
-    cachedKit.resumeSignature === resumeSource.resumeSignature,
-  );
-
-  /*
-   * A valid cached kit remains available
-   * even after today's usage is exhausted.
-   */
-  if (hasFreshCachedKit) {
-    return {
-      ...baseEligibility,
-
-      interviewKit: formatApplicationInterviewKit(application),
-    };
-  }
-
-  if (usage.remaining <= 0) {
-    return {
-      ...baseEligibility,
-      blockReason: "daily_limit",
-    };
-  }
-
-  return {
-    ...baseEligibility,
-    canGenerate: true,
-  };
-};
-
 const getOwnedJobOrThrow = async (companyId, jobId) => {
   if (!mongoose.isValidObjectId(jobId)) {
     throw new ApiError(400, "Invalid job ID");
@@ -981,7 +800,7 @@ const listManagedJobApplications = async (userId, role, jobId, query) => {
     companyId: company._id,
     jobId: job._id,
   })
-    .select("+matchSnapshot +resumeReviewSnapshot")
+    .select("+matchSnapshot")
     .lean();
 
   const populatedApplications = await Application.populate(
@@ -990,32 +809,6 @@ const listManagedJobApplications = async (userId, role, jobId, query) => {
   );
 
   const summary = buildApplicationStatusSummary(populatedApplications);
-
-  const [aiSuggestedShortlist, aiCandidateComparison] = await Promise.all([
-    getSuggestedShortlistAvailability({
-      userId,
-      job,
-
-      /*
-       * Use all applications for the job,
-       * not only the filtered or paginated
-       * rows.
-       */
-      applications: populatedApplications,
-    }),
-
-    getCandidateComparisonAvailability({
-      userId,
-      job,
-
-      /*
-       * Comparison selection and cached-result
-       * validation must also use every
-       * application for this job.
-       */
-      applications: populatedApplications,
-    }),
-  ]);
 
   const filteredApplications = populatedApplications.filter((application) => {
     if (status && application.status !== status) {
@@ -1050,9 +843,6 @@ const listManagedJobApplications = async (userId, role, jobId, query) => {
       createdAt: job.createdAt,
     },
     summary,
-
-    aiSuggestedShortlist,
-    aiCandidateComparison,
 
     applications: paginatedApplications.map(buildManagedApplicationListItem),
     pagination: {
@@ -1089,11 +879,7 @@ const getManagedJobApplicationDetails = async (
     companyId: company._id,
     jobId: job._id,
   })
-    .select(
-      ["+matchSnapshot", "+resumeReviewSnapshot", "+interviewKitSnapshot"].join(
-        " ",
-      ),
-    )
+    .select("+matchSnapshot")
     .lean();
 
   if (!application) {
@@ -1105,26 +891,7 @@ const getManagedJobApplicationDetails = async (
     JOB_APPLICATION_DETAIL_POPULATE_OPTIONS,
   );
 
-  const [aiResumeReview, aiInterviewKit] = await Promise.all([
-    buildAiResumeReviewEligibility({
-      userId,
-
-      application: populatedApplication,
-    }),
-
-    buildAiInterviewKitEligibility({
-      userId,
-
-      application: populatedApplication,
-    }),
-  ]);
-
-  return {
-    ...buildManagedApplicationDetailResponse(populatedApplication),
-
-    aiResumeReview,
-    aiInterviewKit,
-  };
+  return buildManagedApplicationDetailResponse(populatedApplication);
 };
 
 const updateApplicationStatus = async (

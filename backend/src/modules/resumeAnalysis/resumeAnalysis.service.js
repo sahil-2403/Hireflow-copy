@@ -59,24 +59,6 @@ const buildCandidateProfileResumeSource = (candidateProfile) => {
   };
 };
 
-const buildApplicationResumeSource = (application) => {
-  if (!application?.resumeUrl) {
-    throw new ApiError(400, RESUME_REQUIRED_MESSAGE);
-  }
-
-  return {
-    candidateUserId: application.candidateUserId,
-    candidateProfileId: application.candidateId,
-    sourceType: RESUME_ANALYSIS_SOURCE_TYPES.APPLICATION_RESUME,
-    resumeUrl: application.resumeUrl,
-    resumePublicId: null,
-    resumeSignature: createResumeSignature({
-      resumeUrl: application.resumeUrl,
-      resumePublicId: null,
-    }),
-  };
-};
-
 const createPendingResumeAnalysis = async ({
   resumeSource,
   provider = null,
@@ -215,7 +197,6 @@ const isResumeAnalysisFreshForSource = (analysis, resumeSource) => {
 export {
   createResumeSignature,
   buildCandidateProfileResumeSource,
-  buildApplicationResumeSource,
   createPendingResumeAnalysis,
   completeResumeAnalysis,
   failResumeAnalysis,

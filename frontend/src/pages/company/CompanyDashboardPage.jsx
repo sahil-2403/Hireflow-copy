@@ -1,40 +1,23 @@
 import { useEffect, useState } from "react";
 
 import {
-  BadgeCheck,
   BriefcaseBusiness,
   Building2,
   Inbox,
-  Layers3,
-  LockKeyhole,
   MapPin,
   UserCheck,
   Users,
-  UserX,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import {
-  fetchCompanyHiringFunnel,
-  fetchCompanyOverview,
-  fetchCompanyTopApplicants,
-  fetchCompanyTopJobs,
-} from "../../features/analytics/analyticsThunks";
-import {
-  selectCompanyHiringFunnel,
-  selectCompanyOverview,
-  selectCompanyTopApplicants,
-  selectCompanyTopJobs,
-} from "../../features/analytics/analyticsSlice";
+import { fetchCompanyOverview } from "../../features/analytics/analyticsThunks";
+import { selectCompanyOverview } from "../../features/analytics/analyticsSlice";
 
 import CompanyMetricCard from "../../components/company/CompanyMetricCard";
 import CompanySetupRequired from "../../components/company/CompanySetupRequired";
-import HiringFunnelCard from "../../components/company/HiringFunnelCard";
 import RecentApplicationsCard from "../../components/company/RecentApplicationsCard";
-import TopApplicantsByJobCard from "../../components/company/TopApplicantsByJobCard";
-import TopJobsCard from "../../components/company/TopJobsCard";
 
 import CompanyLogo from "../../components/common/CompanyLogo";
 
@@ -138,10 +121,6 @@ const CompanyDashboardPage = () => {
   const dispatch = useAppDispatch();
 
   const overviewRecord = useAppSelector(selectCompanyOverview);
-  const funnelRecord = useAppSelector(selectCompanyHiringFunnel);
-  const topJobsRecord = useAppSelector(selectCompanyTopJobs);
-  const topApplicantsRecord = useAppSelector(selectCompanyTopApplicants);
-
   const isOverviewCompanyMissing = isCompanyProfileMissingError(
     overviewRecord.error,
   );
@@ -152,44 +131,10 @@ const CompanyDashboardPage = () => {
     errorMessage: overviewRecord.error?.message || "",
   };
 
-  const funnelState = {
-    status: funnelRecord.status,
-    data: funnelRecord.data,
-    errorMessage: funnelRecord.error?.message || "",
-  };
-
-  const topJobsState = {
-    status: topJobsRecord.status,
-    jobs: topJobsRecord.data || [],
-    errorMessage: topJobsRecord.error?.message || "",
-  };
-
-  const topApplicantsState = {
-    status: topApplicantsRecord.status,
-    applicants: topApplicantsRecord.data || [],
-    errorMessage: topApplicantsRecord.error?.message || "",
-  };
-
   const [overviewAttempt, setOverviewAttempt] = useState(0);
-  const [funnelAttempt, setFunnelAttempt] = useState(0);
-  const [topJobsAttempt, setTopJobsAttempt] = useState(0);
-  const [topApplicantsAttempt, setTopApplicantsAttempt] = useState(0);
-
   useEffect(() => {
     dispatch(fetchCompanyOverview());
   }, [dispatch, overviewAttempt]);
-
-  useEffect(() => {
-    dispatch(fetchCompanyHiringFunnel());
-  }, [dispatch, funnelAttempt]);
-
-  useEffect(() => {
-    dispatch(fetchCompanyTopJobs({ limit: 5 }));
-  }, [dispatch, topJobsAttempt]);
-
-  useEffect(() => {
-    dispatch(fetchCompanyTopApplicants({ limit: 5 }));
-  }, [dispatch, topApplicantsAttempt]);
 
   const overview = overviewState.data;
 
@@ -198,19 +143,14 @@ const CompanyDashboardPage = () => {
   const canManageCompany = user?.role === ROLES.OWNER;
 
   const jobs = overview?.jobs ?? {
-    totalJobs: 0,
     openJobs: 0,
-    closedJobs: 0,
   };
 
   const applications = overview?.applications ?? {
     totalApplications: 0,
     uniqueCandidates: 0,
     hiredCandidates: 0,
-    rejectedApplications: 0,
   };
-
-  const activeRecruiters = overview?.recruiters?.activeRecruiters ?? 0;
 
   const recentApplications = overview?.recentApplications ?? [];
 
@@ -245,33 +185,6 @@ const CompanyDashboardPage = () => {
     },
   ];
 
-  const secondaryMetrics = [
-    {
-      label: "Total jobs",
-      value: jobs.totalJobs,
-      icon: Layers3,
-      tone: "blue",
-    },
-    {
-      label: "Closed jobs",
-      value: jobs.closedJobs,
-      icon: LockKeyhole,
-      tone: "slate",
-    },
-    {
-      label: "Rejected",
-      value: applications.rejectedApplications,
-      icon: UserX,
-      tone: "red",
-    },
-    {
-      label: "Active recruiters",
-      value: activeRecruiters,
-      icon: BadgeCheck,
-      tone: "amber",
-    },
-  ];
-
   const isCompanyMissing = overviewState.status === "company-missing";
 
   return (
@@ -282,7 +195,7 @@ const CompanyDashboardPage = () => {
       />
 
       {isCompanyMissing ? (
-        <CompanySetupRequired description="Create your company profile before using dashboard, job, application, and recruiter tools." />
+        <CompanySetupRequired description="Create your company profile before using the dashboard, jobs, and applications." />
       ) : (
         <>
           {overviewState.status === "loading" && (
@@ -310,50 +223,13 @@ const CompanyDashboardPage = () => {
                 canManageCompany={canManageCompany}
               />
 
-              <div className="grid gap-4">
-                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-                  {primaryMetrics.map((metric) => (
-                    <CompanyMetricCard key={metric.label} {...metric} />
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-                  {secondaryMetrics.map((metric) => (
-                    <CompanyMetricCard key={metric.label} {...metric} compact />
-                  ))}
-                </div>
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+                {primaryMetrics.map((metric) => (
+                  <CompanyMetricCard key={metric.label} {...metric} />
+                ))}
               </div>
             </>
           )}
-
-          <div className="grid gap-5 xl:grid-cols-2">
-            <HiringFunnelCard
-              status={funnelState.status}
-              funnelData={funnelState.data}
-              errorMessage={funnelState.errorMessage}
-              onRetry={() =>
-                setFunnelAttempt((currentAttempt) => currentAttempt + 1)
-              }
-            />
-
-            <TopJobsCard
-              status={topJobsState.status}
-              jobs={topJobsState.jobs}
-              errorMessage={topJobsState.errorMessage}
-              onRetry={() =>
-                setTopJobsAttempt((currentAttempt) => currentAttempt + 1)
-              }
-            />
-          </div>
-
-          <TopApplicantsByJobCard
-            status={topApplicantsState.status}
-            applicants={topApplicantsState.applicants}
-            errorMessage={topApplicantsState.errorMessage}
-            onRetry={() =>
-              setTopApplicantsAttempt((currentAttempt) => currentAttempt + 1)
-            }
-          />
 
           {overviewState.status === "loading" && <RecentApplicationsSkeleton />}
 

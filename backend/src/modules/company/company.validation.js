@@ -37,7 +37,7 @@ export const updateCompanySchema = createCompanySchema
     message: "At least one company field must be provided",
   });
 
-export const createRecruiterSchema = z.object({
+ z.object({
   email: z
     .string()
     .trim()
@@ -57,6 +57,3 @@ export const createRecruiterSchema = z.object({
   jobTitle: z.string().trim().min(2).max(100),
 });
 
-export const updateRecruiterStatusSchema = z.object({
-  isActive: z.boolean(),
-});

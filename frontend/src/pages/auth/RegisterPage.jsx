@@ -20,7 +20,7 @@ import Button from "../../components/ui/Button";
 import TextInput from "../../components/ui/TextInput";
 
 import AuthPageShell from "../../components/auth/AuthPageShell";
-import AuthVisualPanel from "../../components/auth/AuthVisualPanel";
+import AuthSidePanel from "../../components/auth/AuthSidePanel";
 import GoogleAuthButton from "../../components/auth/GoogleAuthButton";
 
 import { ROLES } from "../../features/auth/auth.constants";
@@ -206,7 +206,7 @@ const RegisterPage = () => {
     <AuthPageShell
       variant={selectedRole === ROLES.OWNER ? "company" : "candidate"}
       scene={
-        <AuthVisualPanel
+        <AuthSidePanel
           variant={selectedRole === ROLES.OWNER ? "company" : "candidate"}
         />
       }

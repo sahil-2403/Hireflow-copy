@@ -161,8 +161,6 @@ const callGemini = async ({
   }
 };
 
-const generateAiText = async (options) => callGemini(options);
-
 const generateAiJson = async (options) => {
   const text = await callGemini({
     ...options,
@@ -174,7 +172,6 @@ const generateAiJson = async (options) => {
 
 export {
   ensureAiProviderReady,
-  generateAiText,
   generateAiJson,
   buildGeminiGenerateContentUrl,
   buildGeminiRequestBody,

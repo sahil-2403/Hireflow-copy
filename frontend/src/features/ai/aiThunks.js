@@ -1,13 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import {
-  generateApplicationInterviewKit,
-  generateApplicationResumeReview,
-  generateCandidateComparison,
-  generateCandidateJobResumeFit,
   generateCandidateResumeInsights,
   generateJobPostAssistantSuggestions,
-  generateSuggestedShortlist,
   getCandidateResumeInsights,
 } from "../../api/ai.api";
 
@@ -35,33 +30,8 @@ export const generateCandidateInsights = createAiThunk(
   () => generateCandidateResumeInsights(),
 );
 
-export const generateJobResumeFit = createAiThunk(
-  "ai/generateJobResumeFit",
-  (jobId) => generateCandidateJobResumeFit(jobId),
-);
-
-export const generateApplicationReview = createAiThunk(
-  "ai/generateApplicationReview",
-  (applicationId) => generateApplicationResumeReview(applicationId),
-);
-
-export const generateInterviewKit = createAiThunk(
-  "ai/generateInterviewKit",
-  (applicationId) => generateApplicationInterviewKit(applicationId),
-);
-
 export const generateJobPostSuggestions = createAiThunk(
   "ai/generateJobPostSuggestions",
   (jobDraft) => generateJobPostAssistantSuggestions(jobDraft),
 );
 
-export const generateJobShortlist = createAiThunk(
-  "ai/generateJobShortlist",
-  ({ jobId, limit }) => generateSuggestedShortlist(jobId, limit),
-);
-
-export const generateJobCandidateComparison = createAiThunk(
-  "ai/generateJobCandidateComparison",
-  ({ jobId, applicationIds }) =>
-    generateCandidateComparison(jobId, applicationIds),
-);

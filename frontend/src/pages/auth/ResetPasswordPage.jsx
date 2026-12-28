@@ -13,7 +13,7 @@ import { confirmPasswordReset } from "../../features/auth/authThunks";
 
 import AuthPageShell from "../../components/auth/AuthPageShell";
 import AuthResultState from "../../components/auth/AuthResultState";
-import AuthSupportVisualPanel from "../../components/auth/AuthSupportVisualPanel";
+import AuthSidePanel from "../../components/auth/AuthSidePanel";
 
 import PasswordField from "../../components/common/PasswordField";
 
@@ -75,7 +75,7 @@ const ResetPasswordPage = () => {
   return (
     <AuthPageShell
       variant="recovery"
-      scene={<AuthSupportVisualPanel variant="recovery" />}
+      scene={<AuthSidePanel variant="recovery" />}
       formClassName="max-w-md"
     >
       {!token ? (

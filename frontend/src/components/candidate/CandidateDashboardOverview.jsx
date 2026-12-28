@@ -2,7 +2,6 @@ import {
   ArrowRight,
   BriefcaseBusiness,
   CheckCircle2,
-  FileSearch,
   FileText,
   Sparkles,
   UserRound,
@@ -559,18 +558,6 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
       description:
         "Review resume strengths, missing keywords, ATS concerns, and practical improvements.",
     },
-    {
-      icon: Sparkles,
-      title: "AI-enhanced Suggested Jobs",
-      description:
-        "Use profile information and stored resume signals to improve relevant job suggestions.",
-    },
-    {
-      icon: FileSearch,
-      title: "Job-specific Resume Fit",
-      description:
-        "Review resume evidence and practical improvements for a particular job.",
-    },
   ];
 
   return (
@@ -580,12 +567,12 @@ const CandidateAiWorkspaceCard = ({ profileState }) => {
           <AiBadge>Candidate AI workspace</AiBadge>
 
           <h2 className="mt-3 text-xl font-semibold leading-7 tracking-tight text-slate-950">
-            Prepare stronger job applications with focused AI assistance
+            Improve your resume with focused AI feedback
           </h2>
 
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            Resume analysis, Suggested Jobs, and job-specific fit reviews work
-            together while deterministic matching remains the source of truth.
+            Review your resume analysis, identify areas to improve, and decide
+            which suggestions are useful for your job search.
           </p>
 
           <div className="mt-5">

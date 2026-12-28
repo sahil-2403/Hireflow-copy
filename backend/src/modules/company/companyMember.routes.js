@@ -41,7 +41,6 @@ const router = express.Router();
  *           type: string
  *           enum:
  *             - owner
- *             - recruiter
  *           example: owner
  *         profilePhotoUrl:
  *           type: string
@@ -71,21 +70,13 @@ const router = express.Router();
  *       type: object
  *       required:
  *         - id
- *         - memberRole
  *         - firstName
  *         - lastName
  *         - phone
  *         - jobTitle
- *         - isActive
  *       properties:
  *         id:
  *           $ref: "#/components/schemas/ObjectId"
- *         memberRole:
- *           type: string
- *           enum:
- *             - owner
- *             - recruiter
- *           example: owner
  *         firstName:
  *           type: string
  *           example: Sahil
@@ -100,9 +91,6 @@ const router = express.Router();
  *         jobTitle:
  *           type: string
  *           example: Company Administrator
- *         isActive:
- *           type: boolean
- *           example: true
  *
  *     CompanyMemberProfile:
  *       type: object
@@ -147,7 +135,7 @@ const router = express.Router();
  *           example: Company Administrator
  */
 
-router.use(authenticate, authorize(ROLES.OWNER, ROLES.RECRUITER));
+router.use(authenticate, authorize(ROLES.OWNER));
 
 /**
  * @openapi
@@ -158,14 +146,13 @@ router.use(authenticate, authorize(ROLES.OWNER, ROLES.RECRUITER));
  *     operationId: getMyCompanyMemberProfile
  *     summary: Get the current company-member profile
  *     description: |
- *       Returns a unified company-member profile for either a company
- *       administrator or an active recruiter.
+ *       Returns the authenticated company administrator's profile.
  *
  *       The response contains:
  *
  *       - Authentication-account identity
  *       - Company summary
- *       - Owner or recruiter profile information
+ *       - Company administrator profile information
  *     security:
  *       - cookieAuth: []
  *     responses:
@@ -183,7 +170,7 @@ router.use(authenticate, authorize(ROLES.OWNER, ROLES.RECRUITER));
  *             example:
  *               statusCode: 200
  *               success: true
- *               message: Company member profile fetched successfully
+ *               message: Company admin profile fetched successfully
  *               data:
  *                 account:
  *                   id: 507f1f77bcf86cd799439011
@@ -197,12 +184,10 @@ router.use(authenticate, authorize(ROLES.OWNER, ROLES.RECRUITER));
  *                   logoUrl: null
  *                 member:
  *                   id: 507f1f77bcf86cd799439013
- *                   memberRole: owner
  *                   firstName: Sahil
  *                   lastName: Pawar
  *                   phone: "+91 9876543210"
  *                   jobTitle: Company Administrator
- *                   isActive: true
  *       "401":
  *         $ref: "#/components/responses/Unauthorized"
  *       "403":
@@ -223,12 +208,7 @@ router.get("/me", getMyCompanyMemberProfile);
  *     operationId: updateMyCompanyMemberProfile
  *     summary: Update the current company-member profile
  *     description: |
- *       Updates the personal company-member profile for the
- *       authenticated company administrator or active recruiter.
- *
- *       Company administrators and recruiters use the same request
- *       fields, but the information is stored in their respective
- *       profile models.
+ *       Updates the authenticated company administrator's profile.
  *     security:
  *       - cookieAuth: []
  *         csrfToken: []
@@ -253,7 +233,7 @@ router.get("/me", getMyCompanyMemberProfile);
  *             example:
  *               statusCode: 200
  *               success: true
- *               message: Company owner profile saved successfully
+ *               message: Company admin profile saved successfully
  *               data:
  *                 account:
  *                   id: 507f1f77bcf86cd799439011

@@ -121,7 +121,7 @@ const getSkillTags = (skillsText) => {
     .slice(0, 12);
 };
 
-const RecruiterKeywordsPreview = ({ skillsText }) => {
+const CompanySearchKeywordsPreview = ({ skillsText }) => {
   const skills = getSkillTags(skillsText);
 
   return (
@@ -130,7 +130,7 @@ const RecruiterKeywordsPreview = ({ skillsText }) => {
         <Sparkles className="h-4 w-4 text-violet-700" aria-hidden="true" />
 
         <p className="text-xs font-medium leading-5 text-slate-700">
-          Recruiter keywords
+          Searchable skills
         </p>
 
         <span className="text-[11px] leading-4 text-slate-500">
@@ -278,7 +278,7 @@ const CandidateSkillsExperienceCard = ({ register, errors, values }) => {
         <ProfileCardHeader
           icon={BriefcaseBusiness}
           title="Skills and experience"
-          description="These details contribute to job matching and recruiter searches."
+          description="These details contribute to job matching and company searches."
         />
       </CardHeader>
 
@@ -315,7 +315,7 @@ const CandidateSkillsExperienceCard = ({ register, errors, values }) => {
             {...register("skillsText")}
           />
 
-          <RecruiterKeywordsPreview skillsText={values.skillsText} />
+          <CompanySearchKeywordsPreview skillsText={values.skillsText} />
 
           <TextareaInput
             id="summary"
@@ -407,7 +407,7 @@ const CandidateProfessionalProfilesCard = ({ register, errors }) => {
         <ProfileCardHeader
           icon={Link2}
           title="Professional profiles"
-          description="Add public links that help recruiters review and verify your work."
+          description="Add public links that help employers review and verify your work."
         />
       </CardHeader>
 

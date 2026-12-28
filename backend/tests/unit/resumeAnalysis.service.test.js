@@ -12,7 +12,6 @@ import Candidate from "../../src/modules/candidate/candidate.model.js";
 import ResumeAnalysis from "../../src/modules/resumeAnalysis/resumeAnalysis.model.js";
 
 import {
-  buildApplicationResumeSource,
   buildCandidateProfileResumeSource,
   completeResumeAnalysis,
   createPendingResumeAnalysis,
@@ -89,30 +88,6 @@ describe("Resume analysis service", () => {
         sourceType: RESUME_ANALYSIS_SOURCE_TYPES.CANDIDATE_PROFILE_RESUME,
         resumeUrl: "https://example.com/resumes/test-resume.pdf",
         resumePublicId: "hireflow/resumes/test-resume",
-      }),
-    );
-
-    expect(source.resumeSignature).toEqual(expect.any(String));
-  });
-
-  test("builds resume source from application submitted resume", async () => {
-    const { candidate } = await createCandidateWithResume("application");
-
-    const application = {
-      candidateUserId: candidate.userId,
-      candidateId: candidate._id,
-      resumeUrl: "https://example.com/resumes/submitted-resume.pdf",
-    };
-
-    const source = buildApplicationResumeSource(application);
-
-    expect(source).toEqual(
-      expect.objectContaining({
-        candidateUserId: candidate.userId,
-        candidateProfileId: candidate._id,
-        sourceType: RESUME_ANALYSIS_SOURCE_TYPES.APPLICATION_RESUME,
-        resumeUrl: "https://example.com/resumes/submitted-resume.pdf",
-        resumePublicId: null,
       }),
     );
 

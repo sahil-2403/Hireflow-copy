@@ -1,5 +1,4 @@
 import Company from "../../src/modules/company/company.model.js";
-import Recruiter from "../../src/modules/recruiter/recruiter.model.js";
 import Candidate from "../../src/modules/candidate/candidate.model.js";
 import Job from "../../src/modules/job/job.model.js";
 
@@ -19,18 +18,6 @@ const createCompanyForOwner = async (ownerId) => {
     companySize: COMPANY_SIZE.ELEVEN_TO_FIFTY,
     headquarters: "Pune, Maharashtra",
     description: "Company created for automated tests.",
-  });
-};
-
-const createRecruiterProfile = async ({ userId, companyId, createdBy }) => {
-  return Recruiter.create({
-    userId,
-    companyId,
-    firstName: "Test",
-    lastName: "Recruiter",
-    jobTitle: "Technical Recruiter",
-    isActive: true,
-    createdBy,
   });
 };
 
@@ -96,7 +83,6 @@ const buildTestMatchSnapshot = (overrides = {}) => {
 
 export {
   createCompanyForOwner,
-  createRecruiterProfile,
   createCandidateProfile,
   createOpenJob,
   buildTestMatchSnapshot,

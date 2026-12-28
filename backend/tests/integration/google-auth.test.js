@@ -311,7 +311,7 @@ describe("Google Authentication API", () => {
       "/api/v1/auth/google/register",
       {
         credential: "valid-google-credential",
-        role: ROLES.RECRUITER,
+        role: "admin",
       },
       400,
     );

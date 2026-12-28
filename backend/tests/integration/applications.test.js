@@ -21,7 +21,6 @@ import {
 
 import {
   createCompanyForOwner,
-  createRecruiterProfile,
   createCandidateProfile,
   createOpenJob,
   buildTestMatchSnapshot,
@@ -34,13 +33,6 @@ const createOwnerData = (suffix) => ({
   role: ROLES.OWNER,
 });
 
-const createRecruiterData = (suffix) => ({
-  username: `app_rec_${suffix}`,
-  email: `app.rec.${suffix}@example.com`,
-  password: "Password123",
-  role: ROLES.RECRUITER,
-});
-
 const createCandidateData = (suffix) => ({
   username: `app_cand_${suffix}`,
   email: `app.cand.${suffix}@example.com`,
@@ -50,19 +42,10 @@ const createCandidateData = (suffix) => ({
 
 const setupApplicationFlow = async (suffix = "base") => {
   const ownerData = createOwnerData(suffix);
-  const recruiterData = createRecruiterData(suffix);
   const candidateData = createCandidateData(suffix);
 
   const owner = await createVerifiedUser(ownerData);
   const company = await createCompanyForOwner(owner._id);
-
-  const recruiterUser = await createVerifiedUser(recruiterData);
-
-  await createRecruiterProfile({
-    userId: recruiterUser._id,
-    companyId: company._id,
-    createdBy: owner._id,
-  });
 
   const candidateUser = await createVerifiedUser(candidateData);
 
@@ -81,11 +64,6 @@ const setupApplicationFlow = async (suffix = "base") => {
     password: ownerData.password,
   });
 
-  const recruiterSession = await loginUser({
-    email: recruiterData.email,
-    password: recruiterData.password,
-  });
-
   const candidateSession = await loginUser({
     email: candidateData.email,
     password: candidateData.password,
@@ -94,12 +72,10 @@ const setupApplicationFlow = async (suffix = "base") => {
   return {
     owner,
     company,
-    recruiterUser,
     candidateUser,
     candidateProfile,
     job,
     ownerSession,
-    recruiterSession,
     candidateSession,
   };
 };
@@ -384,7 +360,7 @@ describe("Application workflow API", () => {
   });
 
   test("company user can list applications for a specific job", async () => {
-    const { job, candidateSession, recruiterSession } =
+    const { job, candidateSession, ownerSession } =
       await setupApplicationFlow("jobapps");
 
     const created = await applyToJob({
@@ -393,7 +369,7 @@ describe("Application workflow API", () => {
       coverLetter: "Job application list",
     });
 
-    const response = await recruiterSession.agent
+    const response = await ownerSession.agent
       .get(`/api/v1/applications/manage/jobs/${job._id}/applications`)
       .expect(200);
 
@@ -506,49 +482,9 @@ describe("Application workflow API", () => {
     expect(response.body.message).toBe("Job not found");
   });
 
-  test("recruiter moves application through valid stages", async () => {
-    const { job, candidateSession, recruiterSession, recruiterUser } =
-      await setupApplicationFlow("flow");
-
-    const applicationResponse = await applyToJob({
-      agent: candidateSession.agent,
-      jobId: job._id,
-      coverLetter: "Workflow test",
-    });
-
-    const applicationId = applicationResponse.body.data._id;
-
-    const transitions = [
-      APPLICATION_STATUS.SCREENING,
-      APPLICATION_STATUS.INTERVIEW,
-      APPLICATION_STATUS.OFFER,
-      APPLICATION_STATUS.HIRED,
-    ];
-
-    for (const status of transitions) {
-      await patchWithCsrf(
-        recruiterSession.agent,
-        `/api/v1/applications/${applicationId}/status`,
-        {
-          status,
-        },
-        200,
-      );
-    }
-
-    const application = await Application.findById(applicationId);
-
-    expect(application.status).toBe(APPLICATION_STATUS.HIRED);
-
-    expect(application.reviewedBy.toString()).toBe(
-      recruiterUser._id.toString(),
-    );
-
-    expect(application.statusHistory).toHaveLength(5);
-  });
 
   test("invalid application transition is rejected", async () => {
-    const { job, candidateSession, recruiterSession } =
+    const { job, candidateSession, ownerSession } =
       await setupApplicationFlow("invalidflow");
 
     const created = await applyToJob({
@@ -558,7 +494,7 @@ describe("Application workflow API", () => {
     });
 
     const response = await patchWithCsrf(
-      recruiterSession.agent,
+      ownerSession.agent,
       `/api/v1/applications/${created.body.data._id}/status`,
       {
         status: APPLICATION_STATUS.HIRED,

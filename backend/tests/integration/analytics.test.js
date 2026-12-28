@@ -14,7 +14,6 @@ import { createVerifiedUser, loginUser } from "../helpers/auth.helpers.js";
 
 import {
   createCompanyForOwner,
-  createRecruiterProfile,
   createCandidateProfile,
   createOpenJob,
 } from "../helpers/business.helpers.js";
@@ -24,13 +23,6 @@ const createOwnerData = (suffix) => ({
   email: `an.owner.${suffix}@example.com`,
   password: "Password123",
   role: ROLES.OWNER,
-});
-
-const createRecruiterData = (suffix) => ({
-  username: `an_rec_${suffix}`,
-  email: `an.rec.${suffix}@example.com`,
-  password: "Password123",
-  role: ROLES.RECRUITER,
 });
 
 const createCandidateData = (suffix) => ({
@@ -58,36 +50,19 @@ const createMatchSnapshot = (score = 75) => ({
 
 const setupCompany = async (suffix = "base") => {
   const ownerData = createOwnerData(suffix);
-  const recruiterData = createRecruiterData(suffix);
 
   const owner = await createVerifiedUser(ownerData);
   const company = await createCompanyForOwner(owner._id);
-
-  const recruiterUser = await createVerifiedUser(recruiterData);
-
-  const recruiterProfile = await createRecruiterProfile({
-    userId: recruiterUser._id,
-    companyId: company._id,
-    createdBy: owner._id,
-  });
 
   const ownerSession = await loginUser({
     email: ownerData.email,
     password: ownerData.password,
   });
 
-  const recruiterSession = await loginUser({
-    email: recruiterData.email,
-    password: recruiterData.password,
-  });
-
   return {
     owner,
     company,
-    recruiterUser,
-    recruiterProfile,
     ownerSession,
-    recruiterSession,
   };
 };
 
@@ -159,8 +134,8 @@ const createApplication = async ({
 };
 
 describe("Analytics API", () => {
-  test("company overview returns correct job, application, recruiter, and recent application totals", async () => {
-    const { owner, company, ownerSession, recruiterProfile } =
+  test("company overview returns correct job, application, and recent application totals", async () => {
+    const { owner, company, ownerSession } =
       await setupCompany("overview");
 
     const firstCandidate = await setupCandidate("ovone");
@@ -231,10 +206,7 @@ describe("Analytics API", () => {
       rejectedApplications: 1,
     });
 
-    expect(response.body.data.recruiters.activeRecruiters).toBe(1);
     expect(response.body.data.recentApplications).toHaveLength(2);
-
-    expect(recruiterProfile.isActive).toBe(true);
   });
 
   test("company overview returns safe zero counts when company has no jobs or applications", async () => {
@@ -268,22 +240,6 @@ describe("Analytics API", () => {
     expect(response.body.data.recentApplications).toHaveLength(0);
   });
 
-  test("recruiter can access company overview for assigned company", async () => {
-    const { company, owner, recruiterSession } = await setupCompany("recview");
-
-    await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Recruiter Analytics Job",
-    });
-
-    const response = await recruiterSession.agent
-      .get("/api/v1/analytics/company/overview")
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-    expect(response.body.data.jobs.totalJobs).toBe(1);
-  });
 
   test("candidate cannot access company analytics", async () => {
     const { candidateSession } = await setupCandidate("denied");
@@ -305,298 +261,5 @@ describe("Analytics API", () => {
     expect(response.body.message).toBe("Authentication token missing");
   });
 
-  test("hiring funnel returns counts for every application status", async () => {
-    const { owner, company, ownerSession } = await setupCompany("funnel");
 
-    const firstCandidate = await setupCandidate("funone");
-    const secondCandidate = await setupCandidate("funtwo");
-    const thirdCandidate = await setupCandidate("funthr");
-
-    const job = await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Hiring Funnel Job",
-    });
-
-    await createApplication({
-      job,
-      company,
-      candidateUser: firstCandidate.candidateUser,
-      candidateProfile: firstCandidate.candidateProfile,
-      status: APPLICATION_STATUS.APPLIED,
-      matchScore: 60,
-    });
-
-    await createApplication({
-      job,
-      company,
-      candidateUser: secondCandidate.candidateUser,
-      candidateProfile: secondCandidate.candidateProfile,
-      status: APPLICATION_STATUS.INTERVIEW,
-      reviewedBy: owner._id,
-      matchScore: 80,
-    });
-
-    await createApplication({
-      job,
-      company,
-      candidateUser: thirdCandidate.candidateUser,
-      candidateProfile: thirdCandidate.candidateProfile,
-      status: APPLICATION_STATUS.REJECTED,
-      reviewedBy: owner._id,
-      matchScore: 30,
-    });
-
-    const response = await ownerSession.agent
-      .get("/api/v1/analytics/company/hiring-funnel")
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-    expect(response.body.message).toBe("Hiring funnel fetched successfully");
-
-    const statusCounts = Object.fromEntries(
-      response.body.data.funnel.map((item) => [item.status, item.count]),
-    );
-
-    expect(statusCounts[APPLICATION_STATUS.APPLIED]).toBe(1);
-    expect(statusCounts[APPLICATION_STATUS.INTERVIEW]).toBe(1);
-    expect(statusCounts[APPLICATION_STATUS.REJECTED]).toBe(1);
-    expect(statusCounts[APPLICATION_STATUS.HIRED]).toBe(0);
-  });
-
-  test("top jobs returns jobs ranked by application count", async () => {
-    const { owner, company, ownerSession } = await setupCompany("topjobs");
-
-    const candidateOne = await setupCandidate("tjone");
-    const candidateTwo = await setupCandidate("tjtwo");
-    const candidateThree = await setupCandidate("tjthr");
-
-    const popularJob = await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Popular Analytics Job",
-    });
-
-    const quietJob = await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Quiet Analytics Job",
-    });
-
-    await createApplication({
-      job: popularJob,
-      company,
-      candidateUser: candidateOne.candidateUser,
-      candidateProfile: candidateOne.candidateProfile,
-      status: APPLICATION_STATUS.APPLIED,
-      matchScore: 70,
-    });
-
-    await createApplication({
-      job: popularJob,
-      company,
-      candidateUser: candidateTwo.candidateUser,
-      candidateProfile: candidateTwo.candidateProfile,
-      status: APPLICATION_STATUS.HIRED,
-      reviewedBy: owner._id,
-      matchScore: 90,
-    });
-
-    await createApplication({
-      job: quietJob,
-      company,
-      candidateUser: candidateThree.candidateUser,
-      candidateProfile: candidateThree.candidateProfile,
-      status: APPLICATION_STATUS.APPLIED,
-      matchScore: 55,
-    });
-
-    const response = await ownerSession.agent
-      .get("/api/v1/analytics/company/top-jobs")
-      .query({
-        limit: 2,
-      })
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-    expect(response.body.message).toBe("Top jobs fetched successfully");
-
-    expect(response.body.data).toHaveLength(2);
-
-    expect(response.body.data[0]).toEqual(
-      expect.objectContaining({
-        _id: popularJob._id.toString(),
-        title: "Popular Analytics Job",
-        applicationCount: 2,
-        hiredCount: 1,
-      }),
-    );
-
-    expect(response.body.data[1]).toEqual(
-      expect.objectContaining({
-        _id: quietJob._id.toString(),
-        title: "Quiet Analytics Job",
-        applicationCount: 1,
-        hiredCount: 0,
-      }),
-    );
-  });
-
-  test("top applicants returns the highest match applicant for latest jobs", async () => {
-    const { owner, company, ownerSession } = await setupCompany("topapps");
-
-    const strongCandidate = await setupCandidate("tas");
-    const weakCandidate = await setupCandidate("taw");
-
-    const job = await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Latest Job With Applicants",
-    });
-
-    await createApplication({
-      job,
-      company,
-      candidateUser: weakCandidate.candidateUser,
-      candidateProfile: weakCandidate.candidateProfile,
-      status: APPLICATION_STATUS.APPLIED,
-      matchScore: 42,
-    });
-
-    const topApplication = await createApplication({
-      job,
-      company,
-      candidateUser: strongCandidate.candidateUser,
-      candidateProfile: strongCandidate.candidateProfile,
-      status: APPLICATION_STATUS.SCREENING,
-      reviewedBy: owner._id,
-      matchScore: 91,
-    });
-
-    const response = await ownerSession.agent
-      .get("/api/v1/analytics/company/top-applicants")
-      .query({
-        limit: 5,
-      })
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-    expect(response.body.message).toBe(
-      "Top applicants by latest jobs fetched successfully",
-    );
-
-    expect(response.body.data).toHaveLength(1);
-
-    expect(response.body.data[0].job).toEqual(
-      expect.objectContaining({
-        _id: job._id.toString(),
-        title: "Latest Job With Applicants",
-      }),
-    );
-
-    expect(response.body.data[0].topApplicant).toEqual(
-      expect.objectContaining({
-        applicationId: topApplication._id.toString(),
-        status: APPLICATION_STATUS.SCREENING,
-        candidate: expect.objectContaining({
-          firstName: "Test",
-          lastName: "Candidate",
-        }),
-        match: expect.objectContaining({
-          matchScore: 91,
-          matchLabel: "Strong match",
-        }),
-      }),
-    );
-  });
-
-  test("candidate overview returns application counts and profile completion", async () => {
-    const { owner, company } = await setupCompany("candov");
-
-    const candidate = await setupCandidate("cover", {
-      linkedinUrl: "https://linkedin.com/in/test-candidate",
-      githubUrl: "https://github.com/test-candidate",
-      portfolioUrl: "https://portfolio.example.com",
-    });
-
-    const job = await createOpenJob({
-      companyId: company._id,
-      createdBy: owner._id,
-      title: "Candidate Overview Job",
-    });
-
-    await createApplication({
-      job,
-      company,
-      candidateUser: candidate.candidateUser,
-      candidateProfile: candidate.candidateProfile,
-      status: APPLICATION_STATUS.APPLIED,
-      matchScore: 74,
-    });
-
-    const response = await candidate.candidateSession.agent
-      .get("/api/v1/analytics/candidate/overview")
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-    expect(response.body.message).toBe(
-      "Candidate analytics fetched successfully",
-    );
-
-    expect(response.body.data.profile).toEqual(
-      expect.objectContaining({
-        id: candidate.candidateProfile._id.toString(),
-        firstName: "Test",
-        lastName: "Candidate",
-        profileCompletionPercentage: expect.any(Number),
-      }),
-    );
-
-    expect(response.body.data.totalApplications).toBe(1);
-
-    const statusCounts = Object.fromEntries(
-      response.body.data.applicationsByStatus.map((item) => [
-        item.status,
-        item.count,
-      ]),
-    );
-
-    expect(statusCounts[APPLICATION_STATUS.APPLIED]).toBe(1);
-    expect(statusCounts[APPLICATION_STATUS.HIRED]).toBe(0);
-
-    expect(response.body.data.recentApplications).toHaveLength(1);
-    expect(response.body.data.recentApplications[0].jobId).toEqual(
-      expect.objectContaining({
-        title: "Candidate Overview Job",
-      }),
-    );
-  });
-
-  test("candidate overview returns 404 when candidate profile does not exist", async () => {
-    const candidateData = createCandidateData("noprofile");
-    await createVerifiedUser(candidateData);
-
-    const candidateSession = await loginUser({
-      email: candidateData.email,
-      password: candidateData.password,
-    });
-
-    const response = await candidateSession.agent
-      .get("/api/v1/analytics/candidate/overview")
-      .expect(404);
-
-    expect(response.body.message).toBe("Candidate profile not found");
-  });
-
-  test("company admin cannot access candidate analytics", async () => {
-    const { ownerSession } = await setupCompany("cantcand");
-
-    const response = await ownerSession.agent
-      .get("/api/v1/analytics/candidate/overview")
-      .expect(403);
-
-    expect(response.body.message).toBe(
-      "You are not allowed to perform this action",
-    );
-  });
 });

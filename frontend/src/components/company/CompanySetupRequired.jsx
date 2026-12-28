@@ -7,7 +7,7 @@ import EmptyState from "../ui/EmptyState";
 
 const CompanySetupRequired = ({
   title = "Create your company profile",
-  description = "Set up your company details before managing jobs, applications, recruiters, or analytics.",
+  description = "Set up your company details before managing jobs, applications, or analytics.",
 }) => {
   return (
     <EmptyState

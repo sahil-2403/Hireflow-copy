@@ -13,6 +13,7 @@ import AuthInterceptor from "./features/auth/AuthInterceptor";
 import AppToaster from "./components/feedback/AppToaster";
 
 import App from "./App";
+import AppErrorBoundary from "./components/feedback/AppErrorBoundary";
 
 import "./index.css";
 
@@ -21,7 +22,9 @@ createRoot(document.getElementById("root")).render(
     <Provider store={store}>
       <BrowserRouter>
         <AuthInterceptor>
-          <App />
+          <AppErrorBoundary>
+            <App />
+          </AppErrorBoundary>
         </AuthInterceptor>
 
         <AppToaster />

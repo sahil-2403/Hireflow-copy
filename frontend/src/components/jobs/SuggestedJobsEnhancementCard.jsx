@@ -15,7 +15,7 @@ const SuggestedJobsEnhancementCard = ({ enhancement }) => {
     <AiCard>
       <div className="grid min-w-0 gap-5 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
         <div className="min-w-0">
-          <AiBadge>AI-enhanced Suggested Jobs</AiBadge>
+          <AiBadge>Resume-informed job suggestions</AiBadge>
 
           <h2 className="mt-3 text-lg font-semibold leading-7 text-slate-950">
             {isEnabled

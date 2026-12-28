@@ -12,17 +12,12 @@ import companyMemberRouter from "./companyMember.routes.js";
 import {
   createCompanySchema,
   updateCompanySchema,
-  createRecruiterSchema,
-  updateRecruiterStatusSchema,
 } from "./company.validation.js";
 
 import {
   createCompany,
   updateCompany,
   getMyCompany,
-  createRecruiter,
-  listRecruiters,
-  updateRecruiterStatus,
   uploadCompanyLogo,
   deleteCompanyLogo,
 } from "./company.controller.js";
@@ -252,168 +247,7 @@ const router = express.Router();
  *           maxLength: 200
  *           example: Pune, Maharashtra
  *
- *     CreateRecruiterInput:
- *       type: object
- *       required:
- *         - email
- *         - password
- *         - firstName
- *         - lastName
- *         - jobTitle
- *       properties:
- *         email:
- *           type: string
- *           format: email
- *           example: recruiter@example.com
- *         password:
- *           type: string
- *           format: password
- *           minLength: 8
- *           writeOnly: true
- *           example: Recruiter123
- *           description: Must contain uppercase, lowercase, and numeric characters
- *         firstName:
- *           type: string
- *           minLength: 1
- *           maxLength: 50
- *           example: Ananya
- *         lastName:
- *           type: string
- *           minLength: 1
- *           maxLength: 50
- *           example: Sharma
- *         jobTitle:
- *           type: string
- *           minLength: 2
- *           maxLength: 100
- *           example: Technical Recruiter
- *
- *     CreatedRecruiter:
- *       type: object
- *       required:
- *         - id
- *         - userId
- *         - username
- *         - email
- *         - profilePhotoUrl
- *         - firstName
- *         - lastName
- *         - jobTitle
- *         - isActive
- *       properties:
- *         id:
- *           $ref: "#/components/schemas/ObjectId"
- *         userId:
- *           $ref: "#/components/schemas/ObjectId"
- *         username:
- *           type: string
- *           example: recruiter_one
- *         email:
- *           type: string
- *           format: email
- *           example: recruiter@example.com
- *         profilePhotoUrl:
- *           type: string
- *           format: uri
- *           nullable: true
- *         firstName:
- *           type: string
- *           example: Ananya
- *         lastName:
- *           type: string
- *           example: Sharma
- *         jobTitle:
- *           type: string
- *           example: Technical Recruiter
- *         isActive:
- *           type: boolean
- *           example: true
- *
- *     RecruiterUserSummary:
- *       type: object
- *       required:
- *         - _id
- *         - username
- *         - email
- *         - role
- *         - profilePhotoUrl
- *       properties:
- *         _id:
- *           $ref: "#/components/schemas/ObjectId"
- *         username:
- *           type: string
- *           example: recruiter_one
- *         email:
- *           type: string
- *           format: email
- *           example: recruiter@example.com
- *         role:
- *           type: string
- *           enum:
- *             - recruiter
- *           example: recruiter
- *         isActive:
- *           type: boolean
- *           example: true
- *         profilePhotoUrl:
- *           type: string
- *           format: uri
- *           nullable: true
- *
- *     Recruiter:
- *       type: object
- *       required:
- *         - _id
- *         - userId
- *         - companyId
- *         - firstName
- *         - lastName
- *         - phone
- *         - jobTitle
- *         - isActive
- *         - createdBy
- *         - createdAt
- *         - updatedAt
- *       properties:
- *         _id:
- *           $ref: "#/components/schemas/ObjectId"
- *         userId:
- *           $ref: "#/components/schemas/RecruiterUserSummary"
- *         companyId:
- *           $ref: "#/components/schemas/ObjectId"
- *         firstName:
- *           type: string
- *           example: Ananya
- *         lastName:
- *           type: string
- *           example: Sharma
- *         phone:
- *           type: string
- *           nullable: true
- *           example: "+91 9876543210"
- *         jobTitle:
- *           type: string
- *           example: Technical Recruiter
- *         isActive:
- *           type: boolean
- *           example: true
- *         createdBy:
- *           $ref: "#/components/schemas/ObjectId"
- *         createdAt:
- *           type: string
- *           format: date-time
- *         updatedAt:
- *           type: string
- *           format: date-time
- *
- *     UpdateRecruiterStatusInput:
- *       type: object
- *       required:
- *         - isActive
- *       properties:
- *         isActive:
- *           type: boolean
- *           example: false
+
  */
 
 router.use("/members", companyMemberRouter);
@@ -428,7 +262,7 @@ router.use("/members", companyMemberRouter);
  *     summary: Get the current company profile
  *     description: |
  *       Returns the company associated with the authenticated company
- *       administrator or active recruiter.
+ *       administrator.
  *
  *       The response also includes the current user's AI Job Post
  *       Assistant eligibility and daily usage information.
@@ -458,7 +292,7 @@ router.use("/members", companyMemberRouter);
 router.get(
   "/",
   authenticate,
-  authorize(ROLES.OWNER, ROLES.RECRUITER),
+  authorize(ROLES.OWNER),
   getMyCompany,
 );
 
@@ -586,169 +420,6 @@ router.patch(
   authorize(ROLES.OWNER),
   validate(updateCompanySchema),
   updateCompany,
-);
-
-/**
- * @openapi
- * /api/v1/company/recruiters:
- *   post:
- *     tags:
- *       - Company
- *     operationId: createRecruiter
- *     summary: Create a company recruiter
- *     description: |
- *       Creates a verified internal recruiter account and associates it
- *       with the authenticated company administrator's company.
- *
- *       Recruiter accounts cannot be created through public
- *       registration.
- *     security:
- *       - cookieAuth: []
- *         csrfToken: []
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: "#/components/schemas/CreateRecruiterInput"
- *     responses:
- *       "201":
- *         description: Recruiter account created
- *         content:
- *           application/json:
- *             schema:
- *               allOf:
- *                 - $ref: "#/components/schemas/ApiSuccess"
- *                 - type: object
- *                   properties:
- *                     data:
- *                       $ref: "#/components/schemas/CreatedRecruiter"
- *             example:
- *               statusCode: 201
- *               success: true
- *               message: Recruiter created successfully
- *               data:
- *                 id: 507f1f77bcf86cd799439013
- *                 userId: 507f1f77bcf86cd799439014
- *                 username: recruiter_one
- *                 email: recruiter@example.com
- *                 profilePhotoUrl: null
- *                 firstName: Ananya
- *                 lastName: Sharma
- *                 jobTitle: Technical Recruiter
- *                 isActive: true
- *       "400":
- *         $ref: "#/components/responses/BadRequest"
- *       "401":
- *         $ref: "#/components/responses/Unauthorized"
- *       "403":
- *         $ref: "#/components/responses/Forbidden"
- *       "404":
- *         $ref: "#/components/responses/NotFound"
- *       "409":
- *         $ref: "#/components/responses/Conflict"
- *       "500":
- *         $ref: "#/components/responses/InternalServerError"
- */
-router.post(
-  "/recruiters",
-  authenticate,
-  authorize(ROLES.OWNER),
-  validate(createRecruiterSchema),
-  createRecruiter,
-);
-
-/**
- * @openapi
- * /api/v1/company/recruiters:
- *   get:
- *     tags:
- *       - Company
- *     operationId: listRecruiters
- *     summary: List company recruiters
- *     description: |
- *       Returns all recruiters associated with the authenticated company
- *       administrator's company, ordered from newest to oldest.
- *     security:
- *       - cookieAuth: []
- *     responses:
- *       "200":
- *         description: Company recruiters returned
- *         content:
- *           application/json:
- *             schema:
- *               allOf:
- *                 - $ref: "#/components/schemas/ApiSuccess"
- *                 - type: object
- *                   properties:
- *                     data:
- *                       type: array
- *                       items:
- *                         $ref: "#/components/schemas/Recruiter"
- *       "401":
- *         $ref: "#/components/responses/Unauthorized"
- *       "403":
- *         $ref: "#/components/responses/Forbidden"
- *       "404":
- *         $ref: "#/components/responses/NotFound"
- *       "500":
- *         $ref: "#/components/responses/InternalServerError"
- */
-router.get("/recruiters", authenticate, authorize(ROLES.OWNER), listRecruiters);
-
-/**
- * @openapi
- * /api/v1/company/recruiters/{recruiterId}/status:
- *   patch:
- *     tags:
- *       - Company
- *     operationId: updateRecruiterStatus
- *     summary: Activate or deactivate a recruiter
- *     description: |
- *       Updates both the recruiter profile and the linked user account.
- *
- *       Deactivated recruiters can no longer authenticate or access
- *       company resources.
- *     security:
- *       - cookieAuth: []
- *         csrfToken: []
- *     parameters:
- *       - $ref: "#/components/parameters/RecruiterIdPath"
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             $ref: "#/components/schemas/UpdateRecruiterStatusInput"
- *     responses:
- *       "200":
- *         description: Recruiter status updated
- *         content:
- *           application/json:
- *             schema:
- *               allOf:
- *                 - $ref: "#/components/schemas/ApiSuccess"
- *                 - type: object
- *                   properties:
- *                     data:
- *                       $ref: "#/components/schemas/Recruiter"
- *       "400":
- *         $ref: "#/components/responses/BadRequest"
- *       "401":
- *         $ref: "#/components/responses/Unauthorized"
- *       "403":
- *         $ref: "#/components/responses/Forbidden"
- *       "404":
- *         $ref: "#/components/responses/NotFound"
- *       "500":
- *         $ref: "#/components/responses/InternalServerError"
- */
-router.patch(
-  "/recruiters/:recruiterId/status",
-  authenticate,
-  authorize(ROLES.OWNER),
-  validate(updateRecruiterStatusSchema),
-  updateRecruiterStatus,
 );
 
 /**

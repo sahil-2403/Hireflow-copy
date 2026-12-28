@@ -36,11 +36,7 @@ const getVisibleSkills = (candidate) => {
 const CompanyApplicantRow = ({
   jobId,
   application,
-  isComparisonEligible,
-  isSelectedForComparison,
-  isComparisonDisabled,
   isOpeningResume,
-  onToggleComparison,
   onViewResume,
 }) => {
   const applicationId = String(application._id || application.id);
@@ -67,36 +63,10 @@ const CompanyApplicantRow = ({
         "px-4 py-4",
         "sm:px-5",
 
-        "xl:grid-cols-[88px_minmax(240px,1.2fr)_minmax(230px,0.8fr)_110px_120px_auto]",
+        "xl:grid-cols-[minmax(240px,1.2fr)_minmax(230px,0.8fr)_110px_120px_auto]",
         "xl:items-center",
       ].join(" ")}
     >
-      <label
-        className={[
-          "inline-flex min-h-9",
-          "w-fit self-start items-center gap-2",
-          "rounded-lg",
-          "text-xs font-medium",
-          "text-slate-600",
-
-          isComparisonDisabled
-            ? "cursor-not-allowed opacity-45"
-            : "cursor-pointer",
-        ].join(" ")}
-      >
-        <input
-          type="checkbox"
-          checked={isSelectedForComparison}
-          disabled={isComparisonDisabled}
-          onChange={() => onToggleComparison(application)}
-          className="h-4 w-4 rounded border-slate-300 accent-violet-600"
-        />
-        Compare
-        {!isComparisonEligible && (
-          <span className="sr-only">Comparison unavailable</span>
-        )}
-      </label>
-
       <div className="flex min-w-0 items-start gap-3">
         <ProfileAvatar
           user={candidateUser}
