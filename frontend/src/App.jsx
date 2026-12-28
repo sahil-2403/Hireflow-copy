@@ -162,7 +162,7 @@ const App = () => {
 
             <Route
               element={
-                <RoleRoute allowedRoles={[ROLES.OWNER, ROLES.RECRUITER]} />
+                <RoleRoute allowedRoles={[ROLES.OWNER]} />
               }
             >
               <Route
