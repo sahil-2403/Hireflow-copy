@@ -56,8 +56,8 @@ const SectionHeading = ({ label, title, description }) => (
 
 const AudienceCard = ({ icon: Icon, title, description, tone }) => (
   <Card>
-    <CardBody className="h-full">
-      <div className="flex items-start gap-3">
+    <CardBody className="flex h-full flex-col items-center text-center">
+      <div className="flex w-full flex-col items-center gap-3">
         <div
           className={[
             "grid h-11 w-11 shrink-0 place-items-center rounded-xl",
@@ -66,7 +66,7 @@ const AudienceCard = ({ icon: Icon, title, description, tone }) => (
         >
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 max-w-md">
           <h2 className="text-lg font-semibold leading-7 text-slate-950">
             {title}
           </h2>
@@ -75,7 +75,7 @@ const AudienceCard = ({ icon: Icon, title, description, tone }) => (
           </p>
         </div>
       </div>
-      <Button as={Link} to="/register" className="mt-5 w-full">
+      <Button as={Link} to="/register" className="mt-auto w-full max-w-xs">
         Get started
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Button>
@@ -290,22 +290,22 @@ const HomePage = () => {
 
   return (
     <div className="grid gap-10 pb-8 pt-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
-        <div className="max-w-3xl">
+      <section className="rounded-2xl border border-slate-200 bg-white px-5 py-10 sm:px-8 sm:py-12 lg:py-14">
+        <div className="mx-auto w-full max-w-4xl text-center">
           <p className="text-sm font-medium text-blue-600">
             Jobs and hiring in one place
           </p>
-          <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+          <h1 className="mx-auto mt-2 max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
             Find the right opportunity or the right candidate.
           </h1>
-          <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
             Search open roles, manage applications, and keep your hiring
             workflow organised with HireFlow.
           </p>
 
           <form
             onSubmit={handleSearchSubmit}
-            className="mt-6 grid gap-3 rounded-xl bg-slate-50 p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)_auto]"
+            className="mx-auto mt-7 grid max-w-4xl gap-3 rounded-xl bg-slate-50 p-3 text-left sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_auto]"
           >
             <div className="relative min-w-0">
               <Search
@@ -352,7 +352,7 @@ const HomePage = () => {
             </Button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             <span className="mr-1 text-xs font-medium text-slate-500">
               Popular filters:
             </span>
@@ -367,14 +367,14 @@ const HomePage = () => {
             ))}
           </div>
 
-          <Button as={Link} to="/jobs" variant="secondary" className="mt-5">
+          <Button as={Link} to="/jobs" variant="secondary" className="mx-auto mt-6">
             Browse all jobs
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-2">
+      <section className="grid items-stretch gap-5 lg:grid-cols-2">
         <AudienceCard
           icon={UserRound}
           title="For candidates"
