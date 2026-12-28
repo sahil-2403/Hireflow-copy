@@ -81,7 +81,7 @@ const LoginPage = () => {
       return;
     }
 
-    if (user.role === ROLES.RECRUITER || user.role === ROLES.OWNER) {
+    if (user.role === ROLES.OWNER) {
       navigate("/company/dashboard", {
         replace: true,
       });
