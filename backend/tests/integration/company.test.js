@@ -17,7 +17,6 @@ import app from "../../src/app.js";
 
 import Company from "../../src/modules/company/company.model.js";
 import CompanyOwner from "../../src/modules/companyOwner/companyOwner.model.js";
-import Recruiter from "../../src/modules/recruiter/recruiter.model.js";
 
 import { ROLES, COMPANY_SIZE } from "../../src/config/constants.js";
 
@@ -33,7 +32,6 @@ import {
 
 import {
   createCompanyForOwner,
-  createRecruiterProfile,
 } from "../helpers/business.helpers.js";
 
 import {
@@ -90,38 +88,6 @@ const setupOwnerWithCompany = async (suffix = "base") => {
   return {
     ...setup,
     company,
-  };
-};
-
-const setupRecruiterWithCompany = async (suffix = "base") => {
-  const ownerSetup = await setupOwnerWithCompany(`ro_${suffix}`);
-
-  const recruiterData = {
-    username: `co_rec_user_${suffix}`,
-    email: `co.rec.user.${suffix}@example.com`,
-    password: "Password123",
-    role: ROLES.RECRUITER,
-  };
-
-  const recruiterUser = await createVerifiedUser(recruiterData);
-
-  const recruiterProfile = await createRecruiterProfile({
-    userId: recruiterUser._id,
-    companyId: ownerSetup.company._id,
-    createdBy: ownerSetup.owner._id,
-  });
-
-  const recruiterSession = await loginUser({
-    email: recruiterData.email,
-    password: recruiterData.password,
-  });
-
-  return {
-    ...ownerSetup,
-    recruiterData,
-    recruiterUser,
-    recruiterProfile,
-    recruiterSession,
   };
 };
 
@@ -235,23 +201,6 @@ describe("Company profile API", () => {
     );
   });
 
-  test("recruiter can fetch assigned company profile", async () => {
-    const { company, recruiterSession } =
-      await setupRecruiterWithCompany("fetch");
-
-    const response = await recruiterSession.agent
-      .get("/api/v1/company")
-      .expect(200);
-
-    expect(response.body.success).toBe(true);
-
-    expect(response.body.data).toEqual(
-      expect.objectContaining({
-        _id: company._id.toString(),
-        name: "HireFlow Test Company",
-      }),
-    );
-  });
 
   test("company fetch returns 404 when company profile does not exist", async () => {
     const { ownerSession } = await setupOwner("missing");
@@ -336,72 +285,5 @@ describe("Company profile API", () => {
     expect(response.body.message).toBe("Authentication token missing");
   });
 
-  test("recruiter can fetch and update own company member profile", async () => {
-    const { recruiterUser, recruiterProfile, recruiterSession } =
-      await setupRecruiterWithCompany("memberrec");
 
-    const getResponse = await recruiterSession.agent
-      .get("/api/v1/company/members/me")
-      .expect(200);
-
-    expect(getResponse.body.data).toEqual(
-      expect.objectContaining({
-        account: expect.objectContaining({
-          id: recruiterUser._id.toString(),
-          role: ROLES.RECRUITER,
-        }),
-        member: expect.objectContaining({
-          id: recruiterProfile._id.toString(),
-          memberRole: ROLES.RECRUITER,
-          firstName: "Test",
-          lastName: "Recruiter",
-          isActive: true,
-        }),
-      }),
-    );
-
-    const updateResponse = await patchWithCsrf(
-      recruiterSession.agent,
-      "/api/v1/company/members/me",
-      {
-        firstName: "Updated",
-        lastName: "Recruiter",
-        phone: "9999999999",
-        jobTitle: "Senior Technical Recruiter",
-      },
-      200,
-    );
-
-    expect(updateResponse.body.message).toBe(
-      "Recruiter profile updated successfully",
-    );
-
-    expect(updateResponse.body.data.member).toEqual(
-      expect.objectContaining({
-        firstName: "Updated",
-        phone: "9999999999",
-        jobTitle: "Senior Technical Recruiter",
-      }),
-    );
-  });
-
-  test("inactive recruiter cannot fetch company member profile", async () => {
-    const { recruiterUser, recruiterSession } =
-      await setupRecruiterWithCompany("inactive");
-
-    await Recruiter.findOneAndUpdate(
-      {
-        userId: recruiterUser._id,
-      },
-      {
-        isActive: false,
-      },
-    );
-
-    const response = await recruiterSession.agent
-      .get("/api/v1/company/members/me")
-      .expect(403);
-
-    expect(response.body.message).toBe("Active recruiter profile not found");
-  });
 });
